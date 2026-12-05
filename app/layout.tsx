@@ -1,22 +1,15 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
 import { LocaleProvider } from '@/context/LocaleContext'
-import { defaultOgImage, siteDescription, siteName, siteTitle, siteUrl } from '@/lib/seo'
+import { defaultOgImage, siteAuthors, siteDescription, siteName, siteTitle, siteUrl } from '@/lib/seo'
 import { ClarityAnalytics } from '@/components/analytics/ClarityAnalytics'
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-})
+import { THEME_BOOTSTRAP } from '@/lib/theme'
 
 export const metadata: Metadata = {
   title: siteTitle,
   description: siteDescription,
   keywords: ['automação com IA', 'agentes WhatsApp', 'desenvolvimento full stack', 'n8n', 'engenharia de IA', 'Riegos Dev'],
-  authors: [{ name: 'Tiago - Riegos Dev' }],
+  authors: siteAuthors,
   creator: siteName,
   metadataBase: new URL(siteUrl),
   openGraph: {
@@ -57,6 +50,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: '#f6f4ef',
 }
 
 export default function RootLayout({
@@ -65,11 +59,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" data-theme="light" suppressHydrationWarning>
       <head>
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+        <link rel="preload" href="/fonts/Outfit-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
       </head>
-      <body className={`${inter.variable} font-body-md overflow-x-hidden`}>
+      <body className="font-sans antialiased">
         <ClarityAnalytics />
         <LocaleProvider>
           {children}

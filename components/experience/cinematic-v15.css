@@ -1,0 +1,10 @@
+/* One fixed native canvas; authored cards keep their original internal viewport. */
+.tc-shell.tc-cinematic-v15 .tc-cinematic-stage .tc-scene > .tc-canvas { position:fixed; inset:0; width:100vw; height:100svh; mask-image:none; -webkit-mask-image:none; pointer-events:none; }
+.tc-cinematic-v15 .tc-cinematic-stage:has(.tc-notebook-local[data-notebook-active='true']),
+.tc-cinematic-v15 .tc-notebook-local[data-notebook-active='true'] { background:transparent; box-shadow:none; }
+.tc-companion-hit { position:fixed; padding:0; border:0; background:transparent; cursor:pointer; touch-action:pan-y; }
+.tc-companion-hit:focus-visible { outline:2px solid #ff713d; outline-offset:4px; border-radius:50%; }
+@media (max-width:767px) {
+  /* Keep the free header band above the copy free of its previous upward veil. */
+  .tc-shell.tc-cinematic-v15[data-active-beat='atender'] .tc-conecta-beat .tc-copy::before { top:var(--companion-veil-start,0px); background:linear-gradient(180deg, transparent, #06090d 1.25rem); }
+}

@@ -1,0 +1,26 @@
+.tc-cinematic-v5 .tc-project-conectaseguro .tc-project-frame { height: min(76svh, 680px); aspect-ratio: auto; max-height: none; }
+.pc-scene { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; background: #070d13; }
+.pc-viewer { position: relative; flex: 1; min-height: 0; width: 100%; cursor: grab; outline: none; pointer-events: auto; }
+.pc-viewer[data-dragging='true'] { cursor: grabbing; }
+.pc-viewer:focus-visible { outline: 2px solid #ff713d; outline-offset: -3px; }
+.pc-canvas, .pc-fallback { position: absolute; inset: 0; }
+.pc-canvas > canvas { display: block; width: 100%; height: 100%; }
+.pc-fallback .tc-project-image { object-fit: contain; }
+.pc-controls { position: relative; z-index: 2; flex-shrink: 0; display: grid; grid-template-columns: 1fr auto; gap: .65rem; padding: .8rem 1rem; border-top: 1px solid #23323e; background: #080e15; pointer-events: auto; }
+.pc-instructions { align-self: center; color: #9cabb7; font-size: .7rem; line-height: 1.5; }
+.pc-controls > .tc-reset { min-height: 38px; padding: .4rem .75rem; border: 1px solid #425462; color: #dce5ec; font-size: .72rem; cursor: pointer; }
+.pc-manual { grid-column: 1 / -1; display: flex; align-items: start; gap: .7rem; }
+.pc-manual > .tc-proof-player { flex: 1; min-width: 0; }
+.pc-manual .tc-proof-media { display: none; }
+.tc-cinematic-v5 .pc-manual .tc-proof-controls { display: block; margin: 0; max-width: none; }
+.tc-cinematic-v5 .pc-manual .tc-proof-play { width: 100%; min-height: 44px; font-size: .66rem; line-height: 1.5; padding: .5rem .65rem; text-align: left; justify-content: flex-start; }
+.tc-cinematic-v5 .pc-manual .tc-proof-language { display: none; }
+.tc-cinematic-v5 .pc-manual > .tc-proof-player:first-child > .tc-proof-controls > .tc-proof-language { display: block; font-size: .6rem; text-align: left; margin-top: .45rem; color: #7f909e; }
+.tc-cinematic-v5 .pc-manual .tc-manual-dialog .tc-proof-language { display: block; }
+@media (max-width: 767px) {
+  .tc-cinematic-v5 .tc-project-conectaseguro .tc-project-frame { height: min(75svh, 680px); }
+  .pc-controls { padding: .65rem; gap: .45rem; }
+  .pc-manual { gap: .45rem; }
+  .pc-instructions { font-size: .63rem; }
+  .tc-cinematic-v5 .pc-manual .tc-proof-play { font-size: .6rem; }
+}

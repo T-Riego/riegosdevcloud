@@ -1,4 +1,4 @@
-import { defaultOgImage, siteDescription, siteName, siteUrl } from '@/lib/seo'
+import { defaultOgImage, siteAuthors, siteDescription, siteName, siteUrl } from '@/lib/seo'
 
 export function serializeJsonLd(value: unknown) {
   return JSON.stringify(value).replace(/</g, '\\u003c')
@@ -16,7 +16,7 @@ export function buildHomeJsonLd() {
         '@id': organizationId,
         name: siteName,
         url: siteUrl,
-        logo: defaultOgImage.url,
+        logo: `${siteUrl}/marca/logo-riegos-dev-ponto.svg`,
         image: defaultOgImage.url,
         description: siteDescription,
         email: 'contato@riegosdev.cloud',
@@ -40,6 +40,7 @@ export function buildHomeJsonLd() {
       {
         '@type': 'WebPage',
         '@id': `${siteUrl}/#webpage`,
+        author: siteAuthors.map(author => ({ '@type': 'Person', name: author.name })),
         url: siteUrl,
         name: siteName,
         description: siteDescription,
@@ -50,8 +51,8 @@ export function buildHomeJsonLd() {
       {
         '@type': 'Service',
         '@id': `${siteUrl}/#service-ai-automation`,
-        name: 'Automação com IA e desenvolvimento full stack',
-        serviceType: 'Automação com IA, agentes para WhatsApp, n8n e desenvolvimento full stack',
+        name: 'Sites, automações e sistemas sob medida',
+        serviceType: 'Desenvolvimento de sites, automação de processos e sistemas sob medida',
         provider: { '@id': organizationId },
         areaServed: 'BR',
         url: siteUrl,

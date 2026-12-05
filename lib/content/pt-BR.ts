@@ -4,11 +4,14 @@
 
 export const ptBR = {
   nav: {
-    logo: 'RiegosDev',
+    primaryNav: 'Navegação principal',
+    mobileNav: 'Menu móvel',
+    openMenu: 'Abrir menu',
+    closeMenu: 'Fechar menu',
     links: {
       sobre: 'Sobre',
       servicos: 'O que fazemos',
-      portfolio: 'Projetos',
+      portfolio: 'Sistemas e sites',
       depoimentos: 'Depoimentos',
       processo: 'Como funciona',
       contato: 'Contato',
@@ -16,7 +19,7 @@ export const ptBR = {
     langToggle: 'EN',
   },
   footer: {
-    tagline: 'Automação · Vídeos · Sites',
+    tagline: 'Sites · Automações · Sistemas',
     copyright: 'Todos os direitos reservados.',
     social: {
       instagram: 'Instagram',
@@ -32,17 +35,82 @@ export const ptBR = {
     socialHeading: 'Social',
   },
   hero: {
-    badge: 'Especialistas em Automação IA',
-    headline: 'Seu negócio respondendo clientes, tirando dúvidas e fechando vendas — mesmo quando você não está.',
-    subheadline: 'A gente configura uma IA que fala pela sua empresa. Com a linguagem certa, na hora certa, sem aumentar sua equipe.',
-    typewriterItems: [
-      'Atendimento no WhatsApp com IA',
-      'Diagnóstico gratuito do atendimento',
-      'Páginas e vídeos que explicam melhor sua oferta',
+    headline: ['Sites,', 'automações', 'e sistemas', 'sob medida'],
+    subheadline: 'Conecte suas ferramentas, reduza tarefas manuais e facilite o contato com seus clientes.',
+    ctaPrimary: 'Conversar no WhatsApp',
+    ctaSecondary: 'Ver sistemas e sites',
+  },
+  experience: {
+    eyebrow: 'Da ideia à operação',
+    caption: 'Um ponto de partida. Muitas possibilidades.',
+    navigationLabel: 'Explorar as soluções',
+    chapters: [
+      { id: 'whatsapp', label: 'Atendimento inteligente', detail: 'Converse. Conecte.' },
+      { id: 'videos', label: 'Conteúdo e vídeo', detail: 'Mostre. Envolva.' },
+      { id: 'sites', label: 'Plataformas e sites', detail: 'Construa. Evolua.' },
     ],
-    ctaPrimary: 'Agendar diagnóstico gratuito',
-    ctaSecondary: 'Ver projetos que entregamos',
-    ctaWhatsApp: 'Agendar diagnóstico gratuito',
+    projectsLabel: 'Ideias que já ganharam forma',
+  },
+  immersive: {
+    themeDark: 'Ativar tema escuro',
+    themeLight: 'Ativar tema claro',
+    offer: 'Sob medida para o seu negócio.',
+    proofNav: 'Ver sites em movimento',
+    proof: {
+      eyebrow: 'Experiências reais · RiegosDev',
+      title: 'Experiências que já saíram do papel.',
+      description: 'Do produto personalizado à reserva de uma mesa. Dois sites reais criados pela RiegosDev.',
+      play: 'Assistir com som', pause: 'Pausar demonstração', close: 'Fechar demonstração',
+      originalLanguage: 'Demonstração original em português',
+      cta: 'Quero um site para meu negócio', mute: 'Silenciar', sound: 'Ativar som',
+      cases: [
+        { id: 'proof-perse3d', title: '3D Printers', description: 'Peças artísticas impressas em 3D e pintadas à mão. Um catálogo que aproxima a criação de quem procura algo único.' },
+        { id: 'proof-restaurant', title: 'Tour imersivo de restaurante', description: 'Um convite para conhecer o ambiente, explorar o cardápio e levar a reserva de uma mesa para o WhatsApp.' },
+      ],
+    },
+    surfaces: {
+      instruction: 'Role para explorar. Arraste para girar.',
+      printers: 'Site de impressão 3D · demonstração gravada',
+      restaurant: 'Tour imersivo de restaurante · demonstração gravada',
+      recorded: 'Demonstração gravada em português. A interface no vídeo não é interativa.',
+      play: 'Reproduzir demonstração', expand: 'Expandir vitrine', collapse: 'Recolher vitrine',
+      inspectionInstruction: 'Arraste para girar. Esc para voltar.', inspectionPlay: 'Reproduzir tela', inspectionPause: 'Pausar tela',
+      notebookDemo: 'Demonstração do ConectaSeguro: painel, CRM, pipeline e planos.',
+      reducedStatus: 'Animações reduzidas',
+      react: 'Brincar com o Ponto',
+      enableMotion: 'Ativar animações', reduceMotion: 'Reduzir movimento',
+      enlargeWhatsApp: 'Ampliar atendimento', enlargeKanban: 'Ampliar Kanban',
+      galeriaTitle: 'Do WhatsApp ao CRM.',
+      galeriaDescription: 'Veja como a equipe acompanha no CRM as conversas que começam no WhatsApp.',
+      conectaTitle: 'Da conversa ao acompanhamento.',
+      conectaDescription: 'WhatsApp e Kanban em uma só operação.',
+      conectaCta: 'Conversar sobre o ConectaSeguro',
+      whatsapp: 'Atendimento no WhatsApp', kanban: 'Acompanhamento no Kanban',
+    },
+    title: ['Automatize seu', 'atendimento.'],
+    eyebrow: 'Automações Riegos Dev',
+    description: 'Com o Conecta Seguro, sua equipe atende pelo WhatsApp e acompanha cada conversa no CRM, do primeiro contato ao próximo passo.',
+    explore: 'Explorar os serviços',
+    scroll: 'Role para conectar as ideias',
+    drag: 'Role para explorar. Arraste para girar.',
+    reset: 'Redefinir posição',
+    fallback: 'Arquitetura digital RiegosDev',
+    openMenu: 'Abrir navegação', closeMenu: 'Fechar navegação', menuLabel: 'Navegação RiegosDev',
+    menuWord: 'Menu', contactWord: 'Vamos conversar', language: 'English',
+    navigationLabel: 'Capítulos da experiência',
+    chapters: [
+      { id: 'atender', alias: 'servico-whatsapp', label: 'Atender', category: 'Inteligência no atendimento', title: 'Conversas que viram conexões.', description: 'Atendimento com IA no WhatsApp, com a linguagem da sua empresa. Respostas rápidas para dúvidas recorrentes e mais espaço para sua equipe cuidar do que importa.' },
+      { id: 'explicar', alias: 'servico-videos', label: 'Explicar', category: 'Vídeo e narrativa', title: 'Dê forma ao que você faz.', description: 'Roteiro, imagem e movimento para transformar uma oferta difícil de explicar em uma mensagem que o cliente entende.' },
+      { id: 'construir', alias: 'servico-sites', label: 'Tour imersivo', category: 'Engenharia de produto', title: 'Sua próxima ideia. No ar.', description: 'Sites, páginas de vendas e sistemas sob medida. Da experiência do cliente às ferramentas que sustentam a operação.' },
+    ],
+    launch: { enableReplay: 'Animar chegada', film: 'Assistir ao filme', replay: 'Rever chegada', caption: 'Animação original ConectaSeguro. Sem áudio.', cta: 'Conversar sobre o ConectaSeguro' },
+    projectsNav: 'Projetos', projectsEyebrow: 'Ideias no mundo real', projectsTitle: 'Tecnologia que sai da tela.',
+    projectsDescription: 'Produtos e experiências que já ganharam forma com a RiegosDev.',
+    projectTabs: 'Selecionar projeto', projectLink: 'Visitar site', projectDemo: 'Assistir à demonstração',
+    contactNav: 'Contato', contactTitle: 'O que precisa se conectar no seu negócio?',
+    contactDescription: 'Traga a ideia. A gente ajuda a desenhar o caminho, construir a solução e colocar para funcionar.',
+    process: ['Entender o desafio.', 'Conectar as possibilidades.', 'Construir o próximo passo.'],
+    footerNote: 'Interfaces, automação e inteligência.',
   },
   about: {
     sectionTitle: 'Sobre',
@@ -67,6 +135,8 @@ export const ptBR = {
   services: {
     sectionTitle: 'O que fazemos',
     headline: 'Três coisas que a gente faz — e o que elas mudam no seu negócio',
+    playVideo: 'Reproduzir vídeo de serviços',
+    pauseVideo: 'Pausar vídeo de serviços',
     items: [
       {
         id: 'whatsapp',
@@ -81,41 +151,30 @@ export const ptBR = {
       {
         id: 'sites',
         title: 'Site e página de vendas',
-        description: 'Não adianta ter um site bonito que ninguém entende. Criamos páginas com uma mensagem clara e um objetivo específico: fazer quem visitou entrar em contato com você.',
+        description: 'Criamos páginas que apresentam sua empresa, explicam sua oferta com clareza e facilitam o contato de quem quer saber mais.',
       },
     ],
   },
   portfolio: {
-    sectionTitle: 'Portfólio',
-    headline: 'Projetos que já entregamos',
-    viewDetails: 'Ver detalhes',
-    close: 'Fechar',
-    technologies: 'Tecnologias',
-    status: 'Status',
+    headline: 'Conheça nossos sistemas e sites',
+    visitSite: 'Visitar site',
+    demoLabel: 'Demonstração do ConectaSeguro',
+    playDemo: 'Assistir à demonstração',
     items: [
       {
-        id: 'p1',
-        title: 'Agente de Atendimento no WhatsApp',
-        description: 'Uma IA configurada para responder clientes, tirar dúvidas, qualificar leads e encaminhar atendimentos quando a equipe não está disponível. Inclusive de madrugada ou finais de semana.',
-        fullDescription: 'Uma IA configurada para responder clientes, tirar dúvidas, qualificar leads e encaminhar atendimentos quando a equipe não está disponível. Inclusive de madrugada ou finais de semana.',
-        tech: ['WhatsApp', 'IA', 'Qualificação de leads', 'Follow-up automático'],
-        status: 'Concluído',
+        id: 'conectaseguro',
+        title: 'ConectaSeguro',
+        description: 'Sistema para associações e cooperativas de proteção veicular. Reúne atendimento com IA pelo WhatsApp, CRM e acompanhamento de oportunidades em uma só plataforma.',
       },
       {
-        id: 'p2',
-        title: 'ConectaSaúde',
-        description: 'Plataforma criada para conectar pacientes com profissionais de saúde. Site, atendimento automático e humanizado, agendamento e lembrete de consultas em um só lugar.',
-        fullDescription: 'Plataforma criada para conectar pacientes com profissionais de saúde. Site, atendimento automático e humanizado, agendamento e lembrete de consultas em um só lugar.',
-        tech: ['Site', 'Atendimento humanizado', 'Agendamento', 'Lembrete de consultas'],
-        status: 'Concluído',
+        id: 'car-fort',
+        title: 'Car Fort Proteção Veicular',
+        description: 'Site que apresenta os planos de proteção veicular e benefícios como assistência 24h e carro reserva. O visitante pode pedir uma cotação diretamente pelo WhatsApp.',
       },
       {
-        id: 'p3',
-        title: 'Sites & Landing Pages',
-        description: 'Páginas criadas com foco em conversão — não só em parecer bonito. Cada uma com uma mensagem clara e um objetivo específico.',
-        fullDescription: 'Páginas criadas com foco em conversão — não só em parecer bonito. Cada uma com uma mensagem clara e um objetivo específico.',
-        tech: ['Mensagem clara', 'Conversão', 'UX/UI', 'SEO'],
-        status: 'Concluído',
+        id: 'serginho-barbosa',
+        title: 'Serginho Barbosa',
+        description: 'Site do cantor e compositor de Itabirito, Minas Gerais. Reúne sua trajetória, discografia e vídeos, com espaço para trabalhos como Voz Companheira, Boleros e Circo dos Amores.',
       },
     ],
   },
@@ -155,7 +214,7 @@ export const ptBR = {
         id: 'step1',
         number: '01',
         title: 'Entendemos seu negócio',
-        description: 'Uma conversa de 40 minutos já basta para identificar onde seu atendimento está perdendo cliente e o que dá para melhorar agora.',
+        description: 'Conversamos para entender o que você quer resolver, como sua equipe trabalha hoje e o que o projeto precisa entregar.',
       },
       {
         id: 'step2',
@@ -200,10 +259,8 @@ export const ptBR = {
     note: 'Sem compromisso. A ideia é você sair da conversa com clareza, mesmo que a gente não siga junto.',
   },
   finalCta: {
-    headline: 'Cansado de perder cliente porque a resposta demorou?',
-    subheadline: 'A gente resolve isso começando por uma conversa gratuita de 30 minutos.',
-    cta: 'Agendar diagnóstico gratuito',
-    note: 'Atendemos empresas em todo o Brasil. Diagnóstico feito por videochamada.',
+    headline: 'Vamos conversar sobre seu projeto?',
+    subheadline: 'Conte o que você precisa e a gente conversa sobre o próximo passo. Atendemos empresas em todo o Brasil.',
   },
   contact: {
     sectionTitle: 'Contato',
@@ -219,7 +276,6 @@ export const ptBR = {
       submit: 'Enviar via WhatsApp',
     },
     whatsappLabel: 'Falar pelo WhatsApp',
-    whatsappNumber: '+55 31 98896-9661',
     whatsappMessage: 'Olá, vim pelo site e quero agendar um diagnóstico gratuito.',
   },
 } as const
@@ -227,13 +283,13 @@ export const ptBR = {
 // SiteContent uses DeepMutable to widen readonly/literal types from `as const`
 // so that en.ts can satisfy the same shape with translated strings.
 // Structural parity (all keys present) is enforced; exact string values are not.
-// Numbers and booleans keep their base type; only string literals are widened.
+// IDs are shared across locales. Display strings can be translated.
 type Widen<T> = T extends string ? string : T extends number ? number : T extends boolean ? boolean : T
 
 type DeepMutable<T> = T extends ReadonlyArray<infer U>
   ? Array<DeepMutable<U>>
   : T extends object
-  ? { [K in keyof T]: DeepMutable<T[K]> }
+  ? { [K in keyof T]: K extends 'id' ? T[K] : DeepMutable<T[K]> }
   : Widen<T>
 
 export type SiteContent = DeepMutable<typeof ptBR>

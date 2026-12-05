@@ -1,0 +1,35 @@
+/* A sibling of tc-canvas: never mask the official viewer or its attribution. */
+.tc-notebook-official { position:absolute; inset:0; z-index:2; opacity:0; pointer-events:none; background:transparent; }
+.tc-notebook-official[data-notebook-active='true'] { opacity:1; }
+/* The opaque viewer renders #030406 at its edges; match the surrounding hero only while active. */
+.tc-shell[data-active-beat='inicio']:has(.tc-notebook-official[data-notebook-active='true']) { background:#030406; }
+.tc-cinematic-stage:has(.tc-notebook-official[data-notebook-active='true']),
+.tc-notebook-official[data-notebook-active='true'] { background:#030406; }
+.tc-notebook-official iframe { display:block; width:100%; height:100%; border:0; background:transparent; pointer-events:none; }
+.tc-notebook-official[data-notebook-active='true'] iframe { pointer-events:auto; }
+.tc-local-notebook-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; user-select:none; -webkit-user-select:none; }
+.tc-notebook-official[data-notebook-active='true'] .tc-local-notebook-canvas { pointer-events:auto; }
+.tc-local-notebook-canvas > canvas { display:block; width:100%; height:100%; }
+.tc-scene:has(.tc-notebook-official[data-notebook-active='true']) { user-select:none; -webkit-user-select:none; }
+.tc-notebook-official iframe { user-select:none; -webkit-user-select:none; -webkit-user-drag:none; }
+.tc-notebook-credit { position:absolute; right:1rem; bottom:5.75rem; max-width:calc(100% - 2rem); color:#c6cfd6; background:rgb(6 9 13 / .86); padding:.3rem .45rem; font-size:.75rem; line-height:1.4; text-decoration:underline; text-underline-offset:.2em; pointer-events:auto; }
+.tc-notebook-credit:focus-visible { outline:2px solid #ff713d; outline-offset:3px; }
+@media (min-width:768px) {
+  /* The copy keeps native selection; its hit region ends before the notebook's own viewport. */
+  .tc-shell[data-active-beat='inicio'][data-viewer-expanded='false']:has(.tc-notebook-official[data-notebook-active='true']) .tc-hero-copy { width:min(40vw,650px); }
+  .tc-notebook-official[data-notebook-expanded='false'] { --notebook-slot-height:min(78svh,calc(42.4vw - 1.6rem)); left:calc(35vw + 2rem); top:50%; bottom:auto; height:var(--notebook-slot-height); transform:translateY(-50%); }
+  .tc-notebook-official[data-notebook-expanded='false'] .tc-notebook-credit { bottom:auto; top:max(1.5rem,calc(7rem - (100svh - var(--notebook-slot-height)) / 2)); }
+}
+@media (max-width:767px) {
+  .tc-notebook-local[data-notebook-expanded='false'] { top:-2rem; bottom:2rem; }
+  .tc-notebook-credit { right:6%; bottom:1.5rem; }
+  .tc-notebook-official[data-notebook-expanded='true'] .tc-notebook-credit { bottom:8rem; }
+  /* The opaque studio already supports the copy. Its old veil sits above the fixed
+     viewer and darkens attribution; clear that veil instead of raising the 3D stage. */
+  .tc-shell[data-active-beat='inicio'][data-viewer-expanded='false']:has(.tc-notebook-official[data-notebook-active='true']) .tc-hero-copy::before { background:none; }
+}
+/* A collapsed touch viewer leaves vertical scroll and intentional horizontal drag to the page. */
+@media (pointer:coarse) {
+  .tc-notebook-official[data-notebook-active='true'][data-notebook-expanded='false'] iframe { pointer-events:none; }
+  .tc-notebook-official[data-notebook-active='true'][data-notebook-expanded='false'] .tc-local-notebook-canvas { pointer-events:none; }
+}
