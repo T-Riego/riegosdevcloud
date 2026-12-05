@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
-import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 
 const base = process.argv[2] || 'http://127.0.0.1:4175'
@@ -111,7 +110,7 @@ const companionDocument = JSON.parse(companionModel.toString('utf8', 20, 20 + co
 assert.equal(companionDocument.animations?.length, 12, 'Preserve all twelve original character clips')
 assert.ok([...(companionDocument.buffers || []), ...(companionDocument.images || [])].every(item => !item.uri || item.uri.startsWith('data:')), 'The companion may not depend on external or missing sidecar assets')
 
-const prerender = JSON.parse(await readFile('.next/prerender-manifest.json', 'utf8'))
+const prerender = JSON.parse(await readFile(process.argv[3] || '.next/prerender-manifest.json', 'utf8'))
 const homeRoute = prerender.routes['/']
 assert.ok(homeRoute, 'Home must remain prerendered')
 assert.ok(homeRoute.compute === 'static' || homeRoute.initialRevalidateSeconds === false)
@@ -121,8 +120,9 @@ const cssPaths = [...html.matchAll(/<link\b[^>]*\bhref="([^"]+\.css(?:\?[^\"]*)?
 const resources = []
 for (const url of [...new Set([...scriptPaths, ...cssPaths])]) {
   assert.ok(url.startsWith('/_next/static/'), `Unexpected initial script/style: ${url}`)
-  const file = path.join('.next', new URL(url, base).pathname.slice('/_next/'.length))
-  const data = await readFile(file)
+  const asset = await fetch(new URL(url, base))
+  assert.equal(asset.status, 200, `Initial asset must be served: ${url}`)
+  const data = Buffer.from(await asset.arrayBuffer())
   resources.push({ url, bytes: data.length, gzipEstimateBytes: gzipSync(data).length })
 }
 const report = {
@@ -140,7 +140,7 @@ const report = {
   initialJsGzipEstimateBytes: resources.filter(r => r.url.includes('.js')).reduce((sum, r) => sum + r.gzipEstimateBytes, 0),
   initialCssGzipEstimateBytes: resources.filter(r => r.url.includes('.css')).reduce((sum, r) => sum + r.gzipEstimateBytes, 0),
   resources,
-  limits: 'Gzip estimates are calculated from local build files, not measured browser transfer, LCP, INP or CLS. Font/image/analytics requests are excluded. No network or CPU throttling.',
+  limits: 'Gzip estimates use decoded HTTP asset payloads, not browser wire transfer, LCP, INP or CLS. Prerender status uses the supplied build manifest. Font/image/analytics requests are excluded. No network or CPU throttling.',
 }
 await mkdir('.temp/edolus-qa', { recursive: true })
 await writeFile('.temp/edolus-qa/production-delivery.json', JSON.stringify(report, null, 2))

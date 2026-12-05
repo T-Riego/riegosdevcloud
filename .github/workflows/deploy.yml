@@ -41,7 +41,9 @@ jobs:
             if curl --fail --silent http://127.0.0.1:4188/ > /dev/null; then break; fi
             sleep 2
           done
-          node scripts/check-home-delivery.mjs http://127.0.0.1:4188
+          mkdir -p .temp
+          docker cp riegosdev-smoke:/app/.next/prerender-manifest.json .temp/container-prerender.json
+          node scripts/check-home-delivery.mjs http://127.0.0.1:4188 .temp/container-prerender.json
 
   preflight:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
