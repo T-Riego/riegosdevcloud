@@ -1,0 +1,15 @@
+.riegos-growth {
+  position: relative;
+  padding: clamp(4rem, 9vw, 8rem) var(--pad);
+}
+
+.riegos-growth-card > img {
+  object-position: 50% 30%;
+}
+
+.riegos-growth-study {
+  color: #90341e;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
