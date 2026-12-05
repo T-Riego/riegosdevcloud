@@ -1,4 +1,7 @@
 /* Theme changes affect finishes and contrast, never the authored layout or media. */
+@media (max-width: 30rem) {
+  .tc-shell.tc-cinematic-v15 .tc-menu-toggle > span:first-child { display:none; }
+}
 .tc-shell.tc-cinematic-v15 .header-brand-group .tc-brand { width:auto; }
 @media (max-width: 47.99rem) {
   .header-brand-group { gap:.25rem; }

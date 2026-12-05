@@ -24,3 +24,11 @@ Dockerfile versionado com Next standalone e Node 24, usuário sem privilégios e
 RED/GREEN para Instagram e dois autores. A primeira validação local passou 320 testes em 50 arquivos, lint, TypeScript, build de 9 páginas e SEO 16/16. O gate HTTP local conferiu autores, Instagram, fonte e entrega da experiência. A cópia congelada e a PR têm nova rodada completa de CI antes do merge. A aprovação artística anterior dos assets e da jornada está nos relatórios V20; este release não recria esses assets.
 
 O sucesso do deploy e a conferência no domínio devem ser registrados no fechamento da PR/sessão, separadamente dos checks locais.
+
+## Achados corrigidos antes do merge
+
+A fotografia da frente V21 contém o novo contrato de soltura notify (2,125s), já documentado na direção vigente. Dois testes antigos ainda esperavam sinal em 1,2s e uma esfera em qualquer clique; foram alinhados à preparação real (a partir de 1,417s) e à ausência de duplicação. A nova suíte companion-release mantém a verificação independente de emissão única, cancelamento e gates. Fixtures tipadas agora incluem suspend e reconhecem o mesh compartilhado.
+
+A conferência nativa encontrou o texto visual Menu empurrando os controles para fora em 390px após adicionar Instagram. O texto foi ocultado até 480px, mantendo o botão, seu nome acessível e a área clicável; o alvo de Instagram continua 44px.
+
+Preflight remoto passou: serviço site-oficial_web com uma réplica, base antiga em master, Dockerfile local não rastreado e recursos disponíveis para build. O deploy por archive em nova pasta preserva esse arquivo e o checkout existente. Nenhum outro serviço da VPS participa da atualização.

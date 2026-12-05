@@ -27,7 +27,7 @@ describe('bounded PCB ball journey', () => {
     balls.dispose()
   })
   it('cancels on hidden/reduced or disposal without resuming or leaking shared geometry', () => {
-    const balls = createProcessorBallJourney(), geometry = balls.group.children[0].geometry
+    const balls = createProcessorBallJourney(), geometry = (balls.group.children[0] as import('three').Mesh).geometry
     const dispose = vi.spyOn(geometry, 'dispose')
     balls.launch(launch(1)); balls.update(0.3, false); balls.update(0.4, true)
     expect(balls.state.active).toBe(0)

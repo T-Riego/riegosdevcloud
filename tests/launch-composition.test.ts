@@ -32,7 +32,7 @@ function readyCompanion() {
   const group = new Group(), effectsGroup = new Group()
   const body = new Mesh(new BoxGeometry(0.6, 1, 0.3), new MeshStandardMaterial())
   group.add(body)
-  vi.spyOn(companionFactory, 'createThiagoPontoCompanion').mockReturnValue({ group, effectsGroup, status: 'ready', readyPromise: null, setFrame(frame) { group.visible = frame.active }, setClipping() {}, dispose() { body.geometry.dispose(); body.material.dispose() } })
+  vi.spyOn(companionFactory, 'createThiagoPontoCompanion').mockReturnValue({ group, effectsGroup, status: 'ready', readyPromise: null, setFrame(frame) { group.visible = frame.active }, setClipping() {}, suspend() {}, dispose() { body.geometry.dispose(); body.material.dispose() } })
   return body
 }
 function box(element: Element, left: number, top: number, width: number, height: number) {
@@ -56,7 +56,7 @@ describe('the launch composition in a real perspective camera', () => {
     const body = new Mesh(new BoxGeometry(0.6, 1, 0.3), new MeshStandardMaterial())
     const ball = new Mesh(new BoxGeometry(0.1, 0.1, 0.1), new MeshStandardMaterial()); ball.position.x = 20
     group.add(body); effectsGroup.add(ball)
-    vi.spyOn(companionFactory, 'createThiagoPontoCompanion').mockReturnValue({ group, effectsGroup, status: 'ready', readyPromise: null, setFrame() {}, setClipping() {}, dispose() {} })
+    vi.spyOn(companionFactory, 'createThiagoPontoCompanion').mockReturnValue({ group, effectsGroup, status: 'ready', readyPromise: null, setFrame() {}, setClipping() {}, suspend() {}, dispose() {} })
     const queried: unknown[][] = []
     vi.spyOn(Raycaster.prototype, 'intersectObjects').mockImplementation(objects => { queried.push(objects); return [] })
     const world = createTechnologyWorld(document.createElement('div')); world.resize(1440, 900, 1)

@@ -84,19 +84,21 @@ describe('official Ponto factory in the existing Three scene', () => {
     sample({ reactionIndex: 1, effectsEnabled: true })
     advance(1.2, { reactionIndex: 1, effectsEnabled: true })
     expect(companion.group.userData.clip).toBe('notify'); expect(companion.group.userData.gesture).toBe(true)
+    expect(companion.group.getObjectByName('Sinal_CTRL')!.visible).toBe(false)
+    advance(0.4, { reactionIndex: 1, effectsEnabled: true })
     expect(companion.group.getObjectByName('Sinal_CTRL')!.visible).toBe(true)
     advance(4.3, { reactionIndex: 1 })
     expect(companion.group.userData.clip).toBe('idle'); expect(companion.group.userData.gesture).toBe(false)
     expect(companion.group.getObjectByName('Sinal_CTRL')!.visible).toBe(false)
     expect(companion.effectsGroup.visible).toBe(false); companion.dispose()
   })
-  it('uses original click impulse and expression with a separate bounded ball, respecting motion and visibility gates', async () => {
+  it('uses original click impulse and expression without duplicating the notify release, respecting motion and visibility gates', async () => {
     const { companion, advance, sample } = await fixture(() => 0.5)
     const eye = companion.group.getObjectByName('Sphere') as Mesh, joy = () => eye.morphTargetInfluences![eye.morphTargetDictionary!.Alegria]
     const holder = companion.group.children[0], initialY = holder.position.y
     sample({ reactionIndex: 1, effectsEnabled: true }); advance(0.2, { reactionIndex: 1, effectsEnabled: true })
     expect(holder.position.y).toBeGreaterThan(initialY + 0.10)
-    expect(companion.effectsGroup.visible).toBe(true); expect(companion.effectsGroup.children).toHaveLength(1)
+    expect(companion.effectsGroup.visible).toBe(false); expect(companion.effectsGroup.children).toHaveLength(0)
     expect(companion.group.getObjectById(companion.effectsGroup.id)).toBeUndefined()
     advance(0.8, { reactionIndex: 1 }); expect(companion.group.userData.clip).toBe('success'); expect(joy()).toBeGreaterThan(0.75)
     sample({ reactionIndex: 1, reducedMotion: true, effectsEnabled: true })
