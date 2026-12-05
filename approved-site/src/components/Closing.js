@@ -72,6 +72,21 @@ export function createRiegosClosing(
             className: "hover:text-ink",
             children: "Voltar ao topo",
           }),
+          jsxs("nav", {
+            "aria-label": "Documentos legais",
+            className: "riegos-legal-links",
+            children: [
+              jsx("a", {
+                href: "/privacidade",
+                children: "Privacidade e LGPD",
+              }),
+              jsx("a", { href: "/termos", children: "Termos de serviço" }),
+              jsx("a", {
+                href: "/exclusao-de-dados",
+                children: "Exclusão de dados",
+              }),
+            ],
+          }),
         ],
       }),
     });

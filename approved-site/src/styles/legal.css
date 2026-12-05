@@ -1,0 +1,136 @@
+@font-face {
+  font-family: Outfit;
+  src: url("/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  background: #f6f4ef;
+  color: #242522;
+  font-family: Outfit, system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 56px);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+header {
+  padding-bottom: 28px;
+  border-bottom: 1px solid #24252224;
+}
+header img {
+  width: 174px;
+  height: auto;
+  display: block;
+}
+main > section {
+  padding: 40px 0;
+}
+main > section:first-child > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 40px;
+  align-items: start;
+}
+h1,
+h2 {
+  line-height: 1.14;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 56px);
+  letter-spacing: -0.04em;
+  margin: 16px 0 24px;
+}
+h2 {
+  font-size: clamp(23px, 2.4vw, 30px);
+  letter-spacing: -0.02em;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: #a3371c;
+}
+a:focus-visible {
+  outline: 2px solid #a3371c;
+  outline-offset: 4px;
+}
+nav a {
+  display: block;
+  padding: 9px 0;
+}
+nav p,
+main > section:first-child > div > div > p:first-child {
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: #a3371c;
+}
+nav[aria-label="Paginas legais"] {
+  padding: 16px 24px;
+  background: #fff9f1;
+  border: 1px solid #24252224;
+  border-radius: 16px;
+}
+main > section:nth-child(2) > div {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+aside > div {
+  position: sticky;
+  top: 24px;
+}
+aside {
+  font-size: 14px;
+}
+article {
+  min-width: 0;
+  padding: clamp(20px, 4vw, 44px);
+  background: #fff9f1;
+  border: 1px solid #24252224;
+  border-radius: 20px;
+}
+article section + section {
+  margin-top: 48px;
+}
+section {
+  scroll-margin-top: 24px;
+}
+li + li {
+  margin-top: 10px;
+}
+footer {
+  padding-top: 24px;
+  border-top: 1px solid #24252224;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  main > section:first-child > div,
+  main > section:nth-child(2) > div {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  aside {
+    display: none;
+  }
+  main > section {
+    padding: 28px 0;
+  }
+}
