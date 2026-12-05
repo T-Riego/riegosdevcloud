@@ -1,0 +1,17 @@
+.git
+.github
+node_modules
+.next
+.temp
+.env*
+out
+coverage
+assets
+docs
+RiegosDev
+tests
+.planning
+.vscode
+stitch_riegosdev_visual_refresh*
+*.tsbuildinfo
+*.log

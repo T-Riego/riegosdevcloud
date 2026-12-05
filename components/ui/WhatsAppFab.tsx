@@ -1,15 +1,12 @@
 'use client'
 
-import { useLocale } from '@/context/LocaleContext'
 import { MessageCircle } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { TrackedWhatsAppLink } from '@/components/analytics/TrackedWhatsAppLink'
+import { projectWhatsAppHref } from '@/lib/whatsapp'
 
 export function WhatsAppFab() {
-  const { content } = useLocale()
   const [isVisible, setIsVisible] = useState(false)
-  const phone = content.contact.whatsappNumber.replace(/\D/g, '')
-  const msg = encodeURIComponent(content.contact.whatsappMessage)
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -28,15 +25,15 @@ export function WhatsAppFab() {
 
   return (
     <TrackedWhatsAppLink
-      href={`https://wa.me/${phone}?text=${msg}`}
+      href={projectWhatsAppHref}
       target="_blank"
       rel="noopener noreferrer"
       ctaId="whatsapp_fab"
       ctaLocation="floating_fab"
       aria-label="WhatsApp"
-      className={`${isVisible ? 'flex' : 'hidden'} fixed bottom-4 right-4 z-50 h-12 w-12 rounded-full bg-[#25D366] items-center justify-center shadow-lg transition-transform duration-200 ease-out cursor-pointer hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] sm:bottom-6 sm:right-6 sm:h-14 sm:w-14`}
+      className={`${isVisible ? 'flex' : 'hidden'} fixed bottom-4 right-4 z-30 size-12 items-center justify-center rounded-full border border-ink/20 bg-accent text-ink shadow-lg transition-colors hover:bg-[var(--ui-accent-hover)] sm:bottom-6 sm:right-6`}
     >
-      <MessageCircle className="h-5 w-5 text-white sm:h-6 sm:w-6" fill="white" strokeWidth={0} />
+      <MessageCircle className="size-5" aria-hidden="true" />
     </TrackedWhatsAppLink>
   )
 }

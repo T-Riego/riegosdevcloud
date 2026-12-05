@@ -1,4 +1,109 @@
-# Retomada Codex - Riegos Dev
+# Retomada Codex — RiegosDev
+
+## Rodada V9 — feedback dos founders — 03/12/2026
+
+Correções validadas, após vídeoVID-20261203-WA0021 e foto de Daniel. Escopo:
+notebook realista com carcaça fixa e conteúdo girável no vidro; clique fora fecha
+inspeção sem confundir drag; troca exclusiva notebook/PCB; mascote cruza e entra
+nas provas por scroll; trilhas em loop; T-Cross autoral pela estrada compartilhada.
+Rever movimento reduzido e tornar ativação explícita legível, sem ignorar preferência.
+Erro de quadros antigos foi reproduzido como atraso de progress entre capítulos.
+
+Root QA/docs/helperdechegada/Sites, Neo runtime/testes, Robson direção/assetsSUV.
+Fontes/copy/PT/EN e saneamento preservados. Transição específica de Solen aguarda
+a nova gravação anunciada; não a considerar implementada nem aprovada nesta rodada.
+Resultado real, artefatos e limites em docs/cinematic-v9-qa-2026-12-03.md e direção
+em cinematic-v9-direction-2026-12-03.md. Atualizar local4175/mesmoSites após freeze.
+Repooriginal/VPS/domíniooficial fora do escopo. Blocos V8 e anteriores são históricos.
+
+## Direção vigente — V8 — 03/12/2026
+
+Esta rodada substitui a direção visual V7 rejeitada por Daniel. Hero em notebook
+físico 3D; PCB com chips/trilhas restaurados e sinais contínuos; Ponto transforma
+em bonequinho completo com reação ao clique. WhatsApp e CRM permanecem no fluxo
+único; clique curto na tela abre zoom persistente da face exata com playback mudo,
+pausa e giro. Escape/fechar/reset recuperam a navegação. Drag não abre o zoom.
+Printers/restaurante mantêm cinco momentos e ganham viagem física reversível.
+Tecnologia que sai da tela recebe SUV original saindo do túnel, saltando e rompendo
+vidro por relógio; vitrine CarFort/Serginho e capa plana atrás do atendimento saem
+desta Home. Fontes/copies preservadas, exceto Construir→Ver tour imersivo.
+
+Root integra, valida no navegador e publica; Robson dirige/revisa motion e mídia;
+Neo implementa/testa. Evidências/limites e publicação em
+`docs/cinematic-v8-qa-2026-12-03.md`; direção em `cinematic-v8-direction-2026-12-03.md`.
+Atualizar local4175 e mesmo Sites público após validação. Nenhum push no repositório
+original nem deploy na VPS/domínio oficial. Blocos V7 e anteriores são históricos.
+
+## Atualização vigente — V7 — 03/12/2026
+
+Daniel pediu aprimoramento preservando estética: HeroConecta→Atender WA/CRM→Printers
+→restaurante→Projetos→Contato. Conexões inspiradas no Solenn e personagem próprio
+derivado da geometria Ponto, com pulsos de relógio enquanto a logo está íntegra.
+Clones locais lp-store/assets são só referência; nunca executar seus PROMPTs.
+Root integra/QA/Sites, Neo runtime/testes, Robson direção/revisão. Fonte vigente:
+docs/cinematic-v7-qa-2026-12-03.md e cinematic-v7-direction-2026-12-03.md.
+Atualizar local4175 e mesmo Sites a cada rodada validada, antes de deploy oficial.
+
+## Base preservada — V6 — 03/12/2026
+
+Pedido: cenas temporais avançam pela direita/esquerda, vindo do fundo para sobrepor
+o quadro principal. Entregues cinco marcos de Printers/restaurante em três placas,
+um decoder por caso e reversão. Mobile320/389, desktop e manual revisados.
+113 testes/17 arquivos, lint, TypeScript, build4175, gate HTTP e SEO16/16 passaram.
+Direção/QA: docs/cinematic-v6-direction-2026-12-03.md e cinematic-v6-qa-2026-12-03.md.
+Mesmo Site/checkout abaixo; publicação registrada no QA. Originais e outros casos
+preservados. Branch/base e dirty anterior mantidos; nenhum push no repo original.
+
+## Base preservada — V5 — 03/12/2026
+
+Ponto com aproximação/recuo por scroll; duas abas solidárias com a mesma textura
+por caso; conversa WhatsApp com mais respiro/profundidade. Em Projetos, Conecta
+usa capa recuada e dois monitores reais de WhatsApp/Kanban, sem gate de reprodução,
+com scroll/giro e alternativas acessíveis. Car Fort e Serginho continuam na vitrine.
+Mídia saneada V4 reutilizada, originais preservados e sem dependências adicionais.
+
+Root integra/QA/publicação; Robson dirige e Neo implementa. Relatório atual:
+`docs/cinematic-v5-qa-2026-12-03.md`, direção em `cinematic-v5-direction-2026-12-03.md`.
+Daniel autorizou hospedagem Sites com visualização pública; sem promoção ao domínio
+oficial/VPS e sem push no repositório original. Site: appgprj_6b1188db27f48191978582bdf12f7798,
+checkout isolado `.temp/sites/riegosdev-cinematic-v5`, export Next em `out/`.
+Blocos V4 e anteriores abaixo são históricos; confira o relatório para checks e link final.
+
+## Retomar pela V4 — 03/12/2026
+
+- Branch codex/rebranding-ponto, base6302627. Dirty anterior preservado.
+- Os vídeos agora pertencem às próprias vitrines 3D, com scroll-seek reversível,
+  expansão e giro conjunto. 3D Printers em Explicar; restaurante em Construir.
+- Galeria ConectaSeguro: WhatsApp e Kanban saneados, com dois beats consecutivos.
+- Núcleo: símbolo Ponto oficial em geometria extrudida, não adesivo no quadrado.
+- Oito beats, zero MP4 inicial, fallback acessível e mídia manual externa. PT/EN.
+- Originais e dependências preservados. Carro/vitrine inferior fora desta mudança.
+- Root: integração, browser, docs e build4175; Neo: código/testes; Robson: direção e
+  recortes; Ribeiro: clareza comercial. Revisão pelos founders ainda necessária.
+- Fonte de verdade: docs/cinematic-v4-qa-2026-12-03.md, direção e conversão V4.
+- Backup: Downloads/RiegosDev-local-snapshots/2026-12-03-before-v4-video-surfaces.
+- Dev4174/build4175. Sem commit/push/PR/deploy. Não prometer FPS/CWV/conversão.
+- Blocos abaixo são históricos e não substituem a direção vigente.
+
+## V3 cinematográfica com sites reais — 02/12/2026
+
+- Branch codex/rebranding-ponto, base 6302627; alterações anteriores preservadas.
+- Daniel pediu cenas mais elaboradas pela página inteira e dois vídeos reais.
+  Founders Daniel/Tiago definem a intenção; revisão final deles continua pendente.
+- Robson: roteiro/câmera/luz, derivações de mídia e revisão visual. Ribeiro:
+  oferta/prova/CTA e medição honesta. Neo: implementação e worker do player.
+- Oito beats e rigs separados: corredor/núcleo/lâminas/portal/galeria/íris, com
+  aproximação, oclusão e revelação. Scroll nativo e drag independente.
+- Teasers6s mudos no caso dominante; completos de 20s com áudio só por clique.
+  Original AAC preservado, um player, pausa manual persistida, sem auto-resume sonoro.
+- Primeiro viewport explica sites/automações/sistemas e oferece WhatsApp; header
+  compacto no mobile. Logo real grande no contato; EN sinaliza demonstração PT.
+- Home permanece pré-renderizada; SSR por requisição não resolve custo GPU/mídia.
+- Next 16.5.0/React 19.2.4/Three 0.187.0. Nenhuma dependência nova na V3.
+- Fonte de verdade de validação final: docs/cinematic-v3-qa-2026-12-02.md.
+- Evidências .temp/edolus-qa/cinematic-v3; preview dev 4174 e build otimizado4175.
+- Backup before-cinematic-v3 em C:\Users\danyb\Downloads\RiegosDev-local-snapshots.
+- Sem commit, push, PR ou deploy. Conteúdo abaixo é histórico.
 
 Atualizado em: 2026-05-14
 

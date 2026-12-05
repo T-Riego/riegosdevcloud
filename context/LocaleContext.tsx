@@ -31,6 +31,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
+
   const toggleLocale = () => {
     // D-07: Instant switch — no page reload
     const next: Locale = locale === 'pt-BR' ? 'en' : 'pt-BR'

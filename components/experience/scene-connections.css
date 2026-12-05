@@ -1,0 +1,7 @@
+.tc-scene-connections { position: absolute; inset: 0 0 auto; width: 100%; overflow: visible; z-index: 1; pointer-events: none; }
+.tc-scene-connections path { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.tc-connection-base { stroke: #b86a46; opacity: .22; }
+.tc-connection-draw { stroke: #ff8b55; opacity: .78; stroke-dasharray: 1; }
+.tc-connection-terminal { fill: #080e13; stroke: #e98958; stroke-width: 1.4; }
+.tc-connection-head { fill: #ffb17d; }
+.tc-scene-connections[data-reduced-motion='true'] .tc-connection-draw { opacity: .2; }

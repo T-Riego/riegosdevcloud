@@ -1,0 +1,14 @@
+/* Outfit and the authored weights from the Thiago reference. Keep the scene layout. */
+.tc-shell.tc-cinematic-v15 :is(.tc-hero-copy h1, .tc-copy h2, .tc-conecta-heading h2, .tc-conecta-beat h3, .tc-cinematic-closing h2) {
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+.tc-shell.tc-cinematic-v15 .tc-eyebrow {
+  font-size: .9375rem;
+  font-weight: 500;
+  letter-spacing: -.005em;
+}
+.tc-shell.tc-cinematic-v15 :is(.tc-primary-link, .tc-text-link) {
+  font-weight: 500;
+  letter-spacing: -.01em;
+}

@@ -1,0 +1,12 @@
+/* Pointer affordance only. Official expressions stay owned by the animation clips. */
+.tc-companion-pointer { display:none; position:fixed; left:0; top:0; width:24px; height:24px; border:0; border-radius:50%; background:#ff713d; pointer-events:none; z-index:4; translate:-50% -50%; scale:var(--companion-dot-scale,.5); }
+.tc-companion-pointer[hidden] { display:none; }
+@media (hover:hover) and (pointer:fine) { .tc-companion-pointer:not([hidden]) { display:grid; place-items:center; } }
+.tc-shell.tc-cinematic-v15 .tc-cinematic-closing { background:transparent; }
+.tc-shell.tc-cinematic-v15 .tc-cinematic-closing::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(180deg,transparent,rgb(6 9 13 / .6) 25%,#06090d 90%); }
+.tc-shell.tc-cinematic-v15 .tc-cinematic-closing .tc-closing-copy { z-index:1; }
+.tc-shell.tc-cinematic-v15 #construir .tc-copy::before,
+.tc-shell.tc-cinematic-v15 .tc-cinematic-closing::before { mask-image:radial-gradient(ellipse var(--companion-veil-rx,1px) var(--companion-veil-ry,1px) at var(--companion-veil-x,-10000px) var(--companion-veil-y,-10000px),transparent 75%,#000 100%); }
+@media (min-width:768px) {
+  :root[data-theme='dark'] .tc-shell.tc-cinematic-v15 .tc-cinematic-closing::before { mask-image:radial-gradient(ellipse 30vw 40vh at 90% 75%,rgb(0 0 0 / .25),rgb(0 0 0 / .5) 45%,#000 100%); }
+}

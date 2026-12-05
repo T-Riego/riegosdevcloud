@@ -1,0 +1,2 @@
+/* The HTML notebook is the fallback; do not stack the old processor illustration behind it. */
+.tc-cinematic-v9[data-active-beat='inicio'] .tc-fallback { display:none; }

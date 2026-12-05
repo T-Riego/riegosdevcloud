@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="riegos-icon-title">
+  <title id="riegos-icon-title">Riegos Dev — Símbolo Ponto</title>
+  <rect width="512" height="512" fill="#1C1C19"/>
+  <g fill="#FF713D" transform="translate(56 56) scale(4)"><path d="M50 9a41 41 0 1 0 41 41H61a11 11 0 1 1-11-11z" /><circle cx="77" cy="23" r="14" /></g>
+</svg>

@@ -4,17 +4,20 @@
 
 import Link from 'next/link'
 import { useLocale } from '@/context/LocaleContext'
+import { BrandLogo } from '@/components/ui/BrandLogo'
+import { projectWhatsAppHref } from '@/lib/whatsapp'
+import { instagramHref } from '@/lib/social'
 
 export function Footer() {
   const { content } = useLocale()
   const year = new Date().getFullYear()
   const socialLinks = [
     {
-      href: 'https://instagram.com',
+      href: instagramHref,
       label: content.footer.social.instagram,
     },
     {
-      href: 'https://wa.me/5531988969661',
+      href: projectWhatsAppHref,
       label: content.footer.social.whatsapp,
     },
     {
@@ -38,21 +41,23 @@ export function Footer() {
   ]
 
   return (
-    <footer className="w-full py-12 border-t border-slate-200 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-        <div className="flex flex-col items-center md:items-start gap-2">
-          <span className="text-lg font-black text-slate-900">RiegosDev</span>
-          <p className="font-sans text-sm text-slate-500">{content.footer.tagline}</p>
-          <p className="font-sans text-xs uppercase tracking-widest text-slate-500">
-            &copy; {year} RiegosDev. {content.footer.copyright}
+    <footer className="dark-surface pb-20 pt-12">
+      <div className="site-container flex flex-col justify-between gap-6 md:flex-row">
+        <div className="flex flex-col items-start gap-2">
+          <Link href="/" className="inline-flex min-h-11 items-center">
+            <BrandLogo />
+          </Link>
+          <p className="text-sm text-secondary">{content.footer.tagline}</p>
+          <p className="text-sm text-secondary">
+            &copy; {year} Riegos Dev. {content.footer.copyright}
           </p>
         </div>
-        <div className="flex flex-col items-center gap-4 md:items-end">
-          <div className="flex flex-wrap justify-center gap-6 md:justify-end">
+        <div className="flex flex-col gap-1 md:items-end">
+          <div className="flex flex-wrap gap-x-5 md:justify-end">
             {socialLinks.map((link) => (
               <a
                 key={link.href}
-                className="font-sans text-xs uppercase tracking-widest text-slate-500 hover:text-cyan-500 transition-colors"
+                className="nav-link text-sm"
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -61,11 +66,11 @@ export function Footer() {
               </a>
             ))}
           </div>
-          <div className="flex flex-wrap justify-center gap-5 md:justify-end">
+          <div className="flex flex-wrap gap-x-5 md:justify-end">
             {legalLinks.map((link) => (
               <Link
                 key={link.href}
-                className="font-sans text-xs font-semibold text-slate-500 hover:text-primary transition-colors"
+                className="nav-link text-sm"
                 href={link.href}
               >
                 {link.label}

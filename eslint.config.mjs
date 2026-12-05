@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     ".claude/**",
     ".superpowers/**",
     ".worktrees/**",
+    ".temp/**",
     "Remotion/**",
     "node_modules/**",
   ]),
