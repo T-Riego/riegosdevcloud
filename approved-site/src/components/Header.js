@@ -60,6 +60,7 @@ function nl() {
               }),
               (0, $.jsxs)(`a`, {
                 href: `https://wa.me/5531988969661?text=Ol%C3%A1%21%20Quero%20saber%20como%20o%20Conecta%20Seguro%20pode%20ajudar%20no%20atendimento%20da%20minha%20equipe.`,
+                "aria-label": `Falar no WhatsApp`,
                 className: `ml-1 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-[14px] font-medium text-ivory transition-colors hover:bg-[#262932] sm:h-11 sm:px-5 sm:text-[15px]`,
                 children: [
                   (0, $.jsx)(`span`, {
