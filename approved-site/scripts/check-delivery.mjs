@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+const base=process.argv[2]||'http://127.0.0.1:4188';
+const response=await fetch(base); assert.equal(response.status,200); const html=await response.text();
+assert.match(html,/data-theme="light"/); assert.match(html,/Tiago Riêgo/); assert.match(html,/Daniel Riêgo/);
+assert.match(html,/canonical" href="https:\/\/riegosdev.cloud\//);
+assert.doesNotMatch(html,/tc-cinematic|_next\/|data-experience=/);
+const receipt=await(await fetch(new URL('/release-source.json',base))).json(); assert.equal(receipt.source,'lp-store-approved-5173');
+const entry=html.match(/<script[^>]+src="([^"]+)"/)[1];const script=await(await fetch(new URL(entry,base))).text();
+for(const phrase of ['Sites feitos sob medida.','Sua marca em movimento.','Proteção Veicular','Landing page Serginho Barbosa','Instagram · Riegos Dev']) assert.ok(script.includes(phrase),phrase);
+assert.doesNotMatch(script,/tc-cinematic|TechnologyScene|ImmersiveExperience/);
+for(const path of ['/img/projetos/protecao-veicular-charon-bg.mp4','/runtime/mascot-stages.js','/models/riegos/duotone.glb','/robots.txt','/sitemap.xml','/privacidade','/termos','/exclusao-de-dados'])assert.equal((await fetch(new URL(path,base),{method:'HEAD'})).status,200,path);
+console.log(JSON.stringify({source:receipt.source,theme:'light',status:200,authors:['Tiago Riêgo','Daniel Riêgo'],approvedSections:true,refactorExcluded:true}));

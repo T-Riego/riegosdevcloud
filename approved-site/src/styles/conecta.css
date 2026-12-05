@@ -1,0 +1,896 @@
+.conecta-demo {
+  position: relative;
+  padding: clamp(5rem, 10vw, 9rem) var(--pad);
+}
+.conecta-wrap {
+  position: relative;
+  max-width: 73rem;
+  margin-inline: auto;
+}
+.conecta-intro {
+  max-width: 43rem;
+}
+.conecta-kicker {
+  width: fit-content;
+  padding-inline-start: 0.65em;
+  border-inline-start: 0.18em solid #e65a32;
+  color: #90341e;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.conecta-intro h2 {
+  margin-top: 0.65rem;
+  font-size: clamp(2.25rem, 5.2vw, 5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.conecta-summary {
+  max-width: 36rem;
+  margin-top: 1rem;
+  color: #5d6068;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.5;
+}
+.conecta-demo-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin-block: 1.5rem 2rem;
+}
+.conecta-demo-controls button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  background: #17191e;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+}
+.conecta-demo-controls button:hover {
+  background: #33343a;
+}
+.conecta-demo-controls button:focus-visible {
+  outline: 2px solid #a6432e;
+  outline-offset: 4px;
+}
+.conecta-demo-controls p {
+  color: #5d6068;
+  font-size: 0.875rem;
+}
+.conecta-journey {
+  position: relative;
+}
+.conecta-journey::after {
+  content: "";
+  display: block;
+  height: clamp(20rem, 76svh, 52rem);
+}
+.conecta-screens {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.31fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: start;
+}
+.conecta-device {
+  min-width: 0;
+  margin: 0;
+}
+.conecta-device figcaption {
+  margin-bottom: 0.65rem;
+  color: #5d6068;
+  font-size: 0.875rem;
+  text-align: center;
+}
+.conecta-screens {
+  --conecta-mascot-height: clamp(3.75rem, 7vw, 5.2rem);
+}
+.conecta-monitor-heading {
+  position: relative;
+  height: var(--conecta-mascot-height);
+  display: flex;
+  align-items: end;
+}
+.conecta-monitor-heading > span {
+  position: relative;
+  text-align: left;
+}
+.conecta-monitor-mascot {
+  position: absolute;
+  z-index: 1;
+  bottom: -0.15rem;
+  left: 50%;
+  translate: -50% 0;
+  width: calc(var(--conecta-mascot-height) * 1.32);
+  height: var(--conecta-mascot-height);
+  pointer-events: none;
+}
+.conecta-mascot-point {
+  position: absolute;
+  inset: 0;
+}
+.conecta-mobile {
+  padding-top: calc(var(--conecta-mascot-height) - 1.95rem);
+}
+.conecta-phone-frame {
+  height: clamp(19rem, 32vw, 28rem);
+  max-width: 100%;
+  aspect-ratio: 9 / 19.2;
+  margin-inline: auto;
+}
+.conecta-desktop > div {
+  width: min(100%, 107svh);
+}
+.conecta-screen-stack {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f4f5f7;
+}
+.conecta-screen-layer {
+  position: absolute;
+  inset: 0;
+}
+.conecta-screen-layer[aria-hidden="true"] {
+  pointer-events: none;
+}
+.conecta-layer-crm {
+  opacity: calc(1 - var(--conecta-transition, 0));
+  translate: calc(var(--conecta-transition, 0) * -5%) 0;
+}
+.conecta-layer-pipeline {
+  opacity: var(--conecta-transition, 0);
+  translate: calc((1 - var(--conecta-transition, 0)) * 5%) 0;
+}
+.conecta-screen-caption {
+  min-height: 1.4em;
+  margin-top: 0.75rem;
+  color: #5d6068;
+  text-align: center;
+  font-size: 0.875rem;
+}
+.conecta-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #e8eee8;
+  color: #1d2e27;
+  font-size: clamp(0.7rem, 1.22vw, 0.875rem);
+  line-height: 1.25;
+}
+.conecta-chat-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 3rem;
+  padding: 0.65rem 0.55rem;
+  background: #155944;
+  color: #fff;
+}
+.conecta-chat-heading small,
+.conecta-bubble small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75em;
+}
+.conecta-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #e5eee6;
+  color: #155944;
+  font-size: 0.675rem;
+  font-weight: 600;
+}
+.conecta-messages {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0.6rem 0.45rem;
+  overflow-y: auto;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #83a597 #e8eee8;
+  scrollbar-gutter: stable;
+}
+.conecta-messages:focus-visible {
+  outline: 2px solid #155944;
+  outline-offset: -2px;
+}
+.conecta-chat-date {
+  justify-self: center;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.25rem;
+  background: #fafbf8;
+  font-size: 0.8em;
+}
+.conecta-bubble {
+  max-width: 95%;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.5rem;
+}
+.conecta-bubble.recebida {
+  background: #fff;
+  justify-self: start;
+}
+.conecta-bubble.enviada {
+  background: #d1ebd1;
+  justify-self: end;
+}
+.conecta-bubble.enviada strong {
+  display: block;
+  margin-bottom: 0.18rem;
+}
+.conecta-bubble.conecta-quote {
+  min-width: 85%;
+  border: 1px solid #b6d9bf;
+  background: #f4fbf4;
+}
+.conecta-quote span {
+  display: block;
+}
+.conecta-quote .conecta-quote-label {
+  margin: 0 0 0.22em;
+  color: #366451;
+  font-size: 0.75em;
+  font-weight: 650;
+}
+.conecta-quote-price {
+  margin-top: 0.4em;
+  padding-top: 0.34em;
+  border-top: 1px solid #cfdfd3;
+}
+.conecta-quote-price b {
+  font-size: 1.12em;
+}
+.conecta-quote-price small {
+  margin-top: 0.06rem;
+  color: #415049;
+}
+.conecta-chat-footer {
+  flex: none;
+  margin: 0.2rem 0.45rem 0.55rem;
+  padding: 0.4rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: #415049;
+  text-align: center;
+  font-size: 0.8em;
+}
+.conecta-crm {
+  position: relative;
+  height: 100%;
+  color: #101b30;
+  container-type: inline-size;
+  background: linear-gradient(
+    to right,
+    #fff 11.6%,
+    #d9dee7 11.6% 11.75%,
+    #f4f5f7 11.75%
+  );
+  font-family: system-ui, sans-serif;
+}
+.conecta-crm-capture {
+  position: relative;
+  aspect-ratio: 1852 / 849;
+}
+.conecta-crm img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.conecta-crm-credit,
+.conecta-crm-total,
+.conecta-crm-list-count {
+  position: absolute;
+  line-height: 1.15;
+  color: #52617c;
+  font-size: 0.62cqw;
+}
+.conecta-crm-credit {
+  top: 5.35%;
+  left: 3.85%;
+  padding-right: 1cqw;
+  background: #fff;
+}
+.conecta-crm-total {
+  top: 5.65%;
+  left: 15.45%;
+}
+.conecta-crm-list-count {
+  top: 19.1%;
+  left: 16.95%;
+  font-weight: 600;
+}
+.conecta-crm-records {
+  position: absolute;
+  top: 24.7%;
+  left: 12.75%;
+  right: 0.45%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.72cqw;
+}
+.conecta-crm-record {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.65cqw;
+  min-width: 0;
+  min-height: 16.7cqw;
+  padding: 0.72cqw;
+  border: 1px solid #eceef3;
+  border-radius: 0.55cqw;
+  background: #fff;
+  font-size: 0.69cqw;
+  line-height: 1.25;
+}
+.conecta-crm-record-header {
+  display: flex;
+  align-items: center;
+  gap: 0.52cqw;
+}
+.conecta-crm-record-header strong {
+  display: block;
+  font-size: 0.82cqw;
+}
+.conecta-crm-initial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75cqw;
+  height: 1.75cqw;
+  border-radius: 50%;
+  background: #f5f0df;
+  color: #805d16;
+}
+.conecta-crm-stage {
+  display: block;
+  margin-top: 0.18cqw;
+  font-size: 0.58cqw;
+  color: #226346;
+}
+.conecta-crm-badge,
+.conecta-crm-inspection {
+  display: inline-block;
+  border: 1px solid #d7c9ff;
+  border-radius: 999px;
+  padding: 0.03cqw 0.34cqw;
+  background: #f0eaff;
+  color: #5c28a6;
+  font-weight: 600;
+  font-size: 0.57cqw;
+}
+.conecta-crm-badge.novo {
+  border-color: #a5c3ff;
+  background: #e7f1ff;
+  color: #204b9c;
+}
+.conecta-crm-record-body {
+  display: grid;
+  align-content: start;
+  gap: 0.5cqw;
+  padding-top: 0.58cqw;
+  border-top: 1px solid #eef0f4;
+  color: #52617c;
+}
+.conecta-crm-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.28cqw;
+}
+.conecta-crm-details span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.4cqw;
+  border-radius: 0.38cqw;
+  background: #f4f5f7;
+  color: #101b30;
+  white-space: nowrap;
+}
+.conecta-crm-details small {
+  display: block;
+  margin-bottom: 0.18cqw;
+  color: #52617c;
+  font-size: 0.5cqw;
+  text-transform: uppercase;
+}
+.conecta-crm-inspection {
+  justify-self: start;
+  border-color: #f3dea1;
+  background: #fff8e8;
+  color: #794d01;
+}
+.conecta-crm-record-footer {
+  padding-top: 0.45cqw;
+  border-top: 1px solid #eef0f4;
+  color: #79540a;
+  text-align: right;
+}
+.conecta-ticket {
+  border-color: #a5c3ff;
+  box-shadow: 0 0 0 1px #a5c3ff;
+}
+.conecta-lead-zoom {
+  position: absolute;
+  z-index: 1;
+  left: 32%;
+  bottom: 10%;
+  display: grid;
+  gap: 0.28rem;
+  width: clamp(10.25rem, 40%, 18.75rem);
+  padding: clamp(0.52rem, 1.9cqw, 1.05rem);
+  border: 1px solid #9bb9ff;
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: 0 12px 32px #24365c32;
+  font-size: clamp(0.83rem, 2.1cqw, 1.07rem);
+  line-height: 1.25;
+  transform-origin: 12% 15%;
+}
+.conecta-lead-zoom strong {
+  font-size: clamp(1rem, 2.9cqw, 1.5rem);
+}
+.conecta-lead-zoom small {
+  color: #52617c;
+  font-size: clamp(0.73rem, 1.65cqw, 0.875rem);
+}
+.conecta-lead-badge {
+  justify-self: start;
+  padding: 0.17rem 0.5rem;
+  border-radius: 999px;
+  background: #e7f1ff;
+  color: #204b9c;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.conecta-pipeline-marker {
+  position: absolute;
+  top: var(--conecta-pipeline-marker, 50%);
+  left: 76%;
+  width: 2px;
+  height: 2px;
+  pointer-events: none;
+}
+.conecta-pipeline-screen {
+  position: relative;
+  height: 100%;
+  container-type: inline-size;
+  font-family: system-ui, sans-serif;
+  color: #101b30;
+  background: linear-gradient(
+    to right,
+    #fff 11.6%,
+    #d9dee7 11.6% 11.75%,
+    #f4f5f7 11.75%
+  );
+}
+.conecta-pipeline-screen img {
+  width: 100%;
+  height: auto;
+}
+.conecta-pipeline-board {
+  position: absolute;
+  inset: 12.85% 0 0 11.72%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(3.6rem, 1fr));
+  overflow: auto;
+  border-top: 1px solid #dce2ea;
+  background: #f4f5f7;
+}
+.conecta-pipeline-column {
+  min-width: 0;
+  border-right: 1px solid #dce2ea;
+}
+.conecta-pipeline-stage {
+  display: flex;
+  align-items: center;
+  gap: 0.35cqw;
+  min-height: 3.05cqw;
+  padding: 0.55cqw;
+  border-bottom: 1px solid #dce2ea;
+  font-size: max(7px, 0.66cqw);
+  text-transform: uppercase;
+}
+.conecta-pipeline-stage strong {
+  line-height: 1.1;
+}
+.conecta-pipeline-stage small {
+  margin-left: auto;
+  color: #52617c;
+  font-size: 1em;
+}
+.conecta-pipeline-dot {
+  width: max(4px, 0.38cqw);
+  height: max(4px, 0.38cqw);
+  border-radius: 50%;
+  flex: none;
+}
+.conecta-pipeline-card {
+  display: grid;
+  gap: 0.32em;
+  margin: max(3px, 0.55cqw);
+  padding: max(3px, 0.68cqw);
+  border: 1px solid #dce2ea;
+  border-radius: 0.5cqw;
+  background: #fff;
+  font-size: max(7px, 0.83cqw);
+  line-height: 1.25;
+}
+.conecta-pipeline-card span {
+  color: #52617c;
+  font-size: 0.85em;
+}
+.conecta-pipeline-card.is-lead {
+  position: relative;
+  z-index: 1;
+  border-color: #9bb9ff;
+  box-shadow: 0 0 0 1px #9bb9ff;
+}
+.riegos-projects {
+  padding: clamp(4rem, 9vw, 8rem) var(--pad);
+  border-top: 1px solid #17191e17;
+}
+.riegos-projects-mascot {
+  position: absolute;
+  top: -1.2rem;
+  right: 1.2rem;
+  width: clamp(5.2rem, 10vw, 9rem);
+  aspect-ratio: 1.32;
+  pointer-events: none;
+}
+.riegos-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+.riegos-project {
+  display: grid;
+  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #17191e1a;
+  border-radius: 1rem;
+  background: #fffaf2;
+}
+.riegos-project > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: top center;
+  background: #17191e;
+}
+.riegos-project-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: clamp(0.9rem, 2.3vw, 2rem);
+}
+.riegos-project-copy h3 {
+  font-size: clamp(1.2rem, 2.05vw, 1.85rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.riegos-project-copy p {
+  color: #5d6068;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.riegos-project-copy button,
+.riegos-project-open,
+.riegos-project-modal button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #17191e28;
+  border-radius: 2rem;
+  color: #17191e;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.riegos-project-copy button:hover,
+.riegos-project-open:hover,
+.riegos-project-modal button:hover {
+  background: #ece8de;
+}
+.riegos-project-copy button:focus-visible,
+.riegos-project-open:focus-visible,
+.riegos-project-modal :is(button, a, [tabindex]):focus-visible {
+  outline: 2px solid #a6432e;
+  outline-offset: 3px;
+}
+.riegos-project-modal {
+  margin: auto;
+  width: min(calc(100vw - 1.5rem), 58rem);
+  max-height: calc(100dvh - 1.5rem);
+  overscroll-behavior: contain;
+  overflow: auto;
+  padding: 0;
+  border: 1px solid #17191e2b;
+  border-radius: 1rem;
+  background: #f6f4ef;
+  color: #17191e;
+}
+.riegos-project-modal::backdrop {
+  background: #17191ec9;
+}
+html.has-cursor .riegos-project-modal[open],
+html.has-cursor .riegos-project-modal[open] * {
+  cursor: auto !important;
+}
+html.has-cursor .riegos-project-modal[open] :is(button, a, video) {
+  cursor: pointer !important;
+}
+html.has-cursor .riegos-project-modal[open]::backdrop {
+  cursor: default !important;
+}
+html:has(.riegos-project-modal[open]) .riegos-cursor {
+  visibility: hidden;
+}
+.riegos-modal-cursor {
+  display: none;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-cursor
+    .riegos-project-modal[data-orange-cursor="true"]
+    :is(.riegos-modal-inner, .riegos-modal-inner *) {
+    cursor: none !important;
+  }
+  .riegos-project-modal[data-orange-cursor="true"] .riegos-modal-cursor {
+    display: block;
+    position: fixed;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff633d;
+    pointer-events: none;
+    translate: var(--cursor-x, -100px) var(--cursor-y, -100px);
+    margin: -6px 0 0 -6px;
+    transition: scale 0.18s ease-out;
+  }
+  .riegos-modal-cursor.is-active {
+    scale: 1.6;
+  }
+}
+.riegos-modal-inner {
+  padding: clamp(0.85rem, 3vw, 1.6rem);
+}
+.riegos-modal-header,
+.riegos-demo-options,
+.riegos-device-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.riegos-modal-header {
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+.riegos-modal-header h3 {
+  max-width: 78%;
+  font-size: clamp(1.05rem, 3vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.riegos-demo-options {
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+.riegos-device-options button[aria-pressed="true"] {
+  background: #17191e;
+  color: #fff;
+}
+.riegos-project-modal button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.riegos-demo-device {
+  overflow: hidden;
+  margin-inline: auto;
+  padding: 0.45rem;
+  border-radius: 0.8rem;
+  background: #17191e;
+  box-shadow: 0 12px 25px #17191e29;
+}
+.riegos-demo-device.celular {
+  max-width: 19.5rem;
+  border-radius: 1.4rem;
+}
+.riegos-demo-viewport {
+  height: clamp(13rem, 55dvh, 33rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 0.45rem;
+  background: #fff;
+}
+.riegos-demo-device.celular .riegos-demo-viewport {
+  border-radius: 1rem;
+}
+.riegos-demo-viewport img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.riegos-demo-viewport > p {
+  padding: 1rem;
+}
+.riegos-demo-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 68dvh;
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+  border-radius: 0.6rem;
+  background: #17191e;
+}
+.riegos-project-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  margin-top: 0.85rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: #17191e;
+  color: #f6f4ef;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.riegos-project-live::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #ff633d;
+}
+.riegos-project-live:hover {
+  background: #262932;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .conecta-arrival {
+    animation: conecta-arrival 0.34s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .conecta-lead-zoom {
+    animation: conecta-lead-zoom 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  @keyframes conecta-arrival {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes conecta-lead-zoom {
+    from {
+      opacity: 0;
+      transform: translateY(-0.8rem) scale(0.62);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conecta-screen-layer {
+    opacity: 1;
+    translate: none;
+  }
+  .conecta-screen-layer[aria-hidden="true"] {
+    visibility: hidden;
+  }
+}
+@media (max-width: 720px) {
+  .riegos-projects-mascot {
+    top: -2.6rem;
+    right: 0.25rem;
+  }
+  .riegos-project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .conecta-screens {
+    top: 72px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .conecta-phone-frame {
+    height: clamp(9rem, 37svh, 17.5rem);
+  }
+  .conecta-desktop > div {
+    width: min(100%, 64svh);
+  }
+  .conecta-mobile {
+    padding-top: 0;
+  }
+  .conecta-monitor-heading > span {
+    max-width: 43%;
+    font-size: 0.77rem;
+  }
+  .conecta-chat {
+    font-size: 0.85rem;
+  }
+  .conecta-chat.com-resposta {
+    font-size: clamp(0.63rem, 2.5vw, 0.78rem);
+  }
+  .conecta-chat.com-resposta .conecta-chat-heading {
+    min-height: 2rem;
+    padding: 0.3rem 0.35rem;
+  }
+  .conecta-chat.com-resposta .conecta-avatar {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .conecta-chat.com-resposta .conecta-messages {
+    gap: 0.18rem;
+    padding: 0.3rem 0.3rem 0.4rem;
+  }
+  .conecta-chat.com-resposta .conecta-bubble {
+    padding: 0.25rem 0.32rem;
+  }
+  .conecta-chat.com-resposta .conecta-quote-price {
+    margin-top: 0.22em;
+    padding-top: 0.16em;
+  }
+  .conecta-chat.com-resposta .conecta-chat-date {
+    display: none;
+  }
+  .conecta-chat.com-resposta .conecta-chat-footer {
+    display: none;
+  }
+  .conecta-lead-zoom {
+    left: auto;
+    right: 5%;
+    bottom: 7%;
+  }
+  .conecta-pipeline-stage {
+    min-height: 1.75rem;
+    padding: 0.22rem;
+  }
+}
+
+.riegos-closing {
+  padding-block: clamp(4rem, 9vw, 6rem);
+}
+.riegos-closing-mascot {
+  width: min(65vw, 290px);
+  aspect-ratio: 1.32;
+}
+.riegos-closing-title {
+  font-size: clamp(38px, 6.4vw, 80px);
+}
+.riegos-closing-action {
+  margin-top: clamp(1.75rem, 4vw, 2.25rem);
+}
+.riegos-footer-logo {
+  height: 21px;
+  width: auto;
+}

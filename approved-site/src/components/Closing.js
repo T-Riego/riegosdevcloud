@@ -1,0 +1,81 @@
+import { brandLogo } from "../theme.js";
+
+const whatsapp =
+  "https://wa.me/5531988969661?text=" +
+  encodeURIComponent("Olá! Quero conversar sobre um projeto com a Riegos Dev.");
+
+export function createRiegosClosing(
+  { jsx, jsxs },
+  { Button, Mascot, useJourney },
+) {
+  function Closing() {
+    const anchor = useJourney();
+
+    return jsxs("section", {
+      id: "contato",
+      "aria-labelledby": "contato-title",
+      className: "riegos-closing relative px-[var(--pad)]",
+      children: [
+        jsx("div", {
+          ref: anchor,
+          className: "flex justify-center",
+          children: jsx(Mascot, {
+            id: "final",
+            className: "riegos-closing-mascot",
+          }),
+        }),
+        jsxs("div", {
+          className: "relative z-10 mx-auto max-w-[760px] text-center",
+          children: [
+            jsxs("h2", {
+              id: "contato-title",
+              className: "riegos-closing-title display text-ink",
+              children: [
+                "O que a gente pode construir para o seu negócio",
+                jsx("span", { className: "text-ember", children: "?" }),
+              ],
+            }),
+            jsx("div", {
+              className: "riegos-closing-action",
+              children: jsx(Button, {
+                href: whatsapp,
+                size: "lg",
+                children: "Conversar no WhatsApp",
+              }),
+            }),
+          ],
+        }),
+      ],
+    });
+  }
+
+  function Footer() {
+    return jsx("footer", {
+      className: "relative z-10 px-[var(--pad)]",
+      children: jsxs("div", {
+        className:
+          "mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 border-t border-ink/10 py-6 text-[15px] text-mute",
+        children: [
+          jsx("a", {
+            href: "#topo",
+            "aria-label": "Riegos Dev, voltar ao topo",
+            children: jsx("img", {
+              src: brandLogo(),
+              alt: "",
+              width: 600,
+              height: 101,
+              className: "riegos-footer-logo",
+            }),
+          }),
+          jsx("a", {
+            href: "#topo",
+            className: "hover:text-ink",
+            children: "Voltar ao topo",
+          }),
+        ],
+      }),
+    });
+  }
+
+  return { Closing, Footer };
+}

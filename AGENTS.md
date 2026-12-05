@@ -1,3 +1,10 @@
+# Production boundary — correction of 05/12/2026
+
+Production is **approved-site/** only: the light page from `http://127.0.0.1:5173/`.
+The root Next.js app/components contain the unfinished **Refactor Riegos Dev** project and must never be published as the approved page.
+Docker copies only approved-site/dist. CI must validate the source receipt, light default, Projects/Growth content and absence of the refactor runtime before deployment.
+Keep Tiago Riêgo and Daniel Riêgo as authors, Instagram after the logo, canonical/SEO and campaign attribution. Preserve the original local projects; do not reset concurrent work.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

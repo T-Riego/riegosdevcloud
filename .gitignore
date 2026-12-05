@@ -48,3 +48,7 @@ stackn8n portainer.txt
 .temp/edolus-qa/
 .temp/sites/
 .temp/
+/approved-site/node_modules/
+/approved-site/dist/
+/approved-site/validation/
+/approved-site/test-results/

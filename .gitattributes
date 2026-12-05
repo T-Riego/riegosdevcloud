@@ -1,0 +1,3 @@
+# Preserve the approved snapshot bytes, including captured vendor shader strings.
+approved-site/** -text whitespace=cr-at-eol
+approved-site/public/assets/** -whitespace

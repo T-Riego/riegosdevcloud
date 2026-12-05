@@ -1,0 +1,109 @@
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #fff5df;
+  --color-ivory: #1c1c19;
+  --color-paper: #2a2722;
+  --color-mute: #c5beb0;
+}
+
+html[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #1c1c19f2, #1c1c19cc 52%, #1c1c1966 76%, #1c1c1933),
+    url("/img/backgrounds/riegos-dark-background.png") center / cover no-repeat;
+  opacity: 0.38;
+}
+
+html[data-theme="dark"] #root {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] :is(.conecta-kicker, .riegos-growth-study) {
+  color: #ff9a70;
+}
+
+html[data-theme="dark"]
+  :is(
+    .conecta-summary,
+    .conecta-demo-controls p,
+    .conecta-device figcaption,
+    .conecta-screen-caption,
+    .riegos-project-copy p
+  ) {
+  color: var(--color-mute);
+}
+
+html[data-theme="dark"] .riegos-projects {
+  border-color: #fff5df1f;
+}
+
+html[data-theme="dark"] .riegos-project {
+  background: #25241ff5;
+  border-color: #fff5df29;
+}
+
+html[data-theme="dark"]
+  :is(
+    .riegos-project-copy button,
+    .riegos-project-open,
+    .riegos-project-modal button
+  ) {
+  color: var(--color-ink);
+  border-color: #fff5df47;
+}
+
+html[data-theme="dark"]
+  :is(
+    .riegos-project-copy button,
+    .riegos-project-open,
+    .riegos-project-modal button
+  ):hover {
+  background: #fff5df1a;
+}
+
+html[data-theme="dark"]
+  :is(
+    .riegos-project-copy button,
+    .riegos-project-open,
+    .riegos-project-modal button,
+    .conecta-demo-controls button
+  ):focus-visible {
+  outline-color: #ff9a70;
+}
+
+html[data-theme="dark"] .riegos-project-modal {
+  background: #25241f;
+  color: var(--color-ink);
+  border-color: #fff5df3d;
+}
+
+html[data-theme="dark"] .riegos-device-options button[aria-pressed="true"],
+html[data-theme="dark"] .conecta-demo-controls button,
+html[data-theme="dark"] .riegos-project-live {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+}
+
+html[data-theme="dark"]
+  :is(a.bg-ink, .conecta-demo-controls button, .riegos-project-live):hover {
+  background: #e7dcc7;
+}
+
+/* Product demonstrations retain their own interface palette inside the devices. */
+html[data-theme="dark"] :is(.conecta-phone-frame, .conecta-screen-stack) {
+  color-scheme: light;
+  color: #17191e;
+}
+
+html[data-theme="dark"] :is(.flat-cutu, .island-eyes) > i {
+  background: #f6f4ef;
+}
+
+html[data-theme="dark"] ::selection {
+  color: #1c1c19;
+}

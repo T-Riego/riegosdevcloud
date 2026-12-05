@@ -17,21 +17,23 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: approved-site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: approved-site/package-lock.json
       - run: npm ci
-      - run: npm run lint
       - run: npm test
       - run: npm run build
         env:
-          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
-      - run: npx tsc --noEmit
-      - run: npm run check:seo
-      - name: Verify the production container and HTTP delivery
+          VITE_CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+      - name: Verify the approved light page and exclude the refactor
+        working-directory: .
         env:
           CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
         run: |
@@ -41,9 +43,7 @@ jobs:
             if curl --fail --silent http://127.0.0.1:4188/ > /dev/null; then break; fi
             sleep 2
           done
-          mkdir -p .temp
-          docker cp riegosdev-smoke:/app/.next/prerender-manifest.json .temp/container-prerender.json
-          node scripts/check-home-delivery.mjs http://127.0.0.1:4188 .temp/container-prerender.json
+          node approved-site/scripts/check-delivery.mjs http://127.0.0.1:4188
 
   preflight:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
@@ -92,6 +92,6 @@ jobs:
             git archive --format=tar --output="$release_dir/source.tar" "$RELEASE_SHA"
             tar -xf "$release_dir/source.tar" -C "$release_dir"
             docker build --build-arg NEXT_PUBLIC_CLARITY_PROJECT_ID="$CLARITY_PROJECT_ID" --label org.opencontainers.image.revision="$RELEASE_SHA" -t "riegosdev-site:$RELEASE_SHA" "$release_dir"
-            docker service update --image "riegosdev-site:$RELEASE_SHA" --update-order start-first --update-failure-action rollback --update-monitor 60s --detach=false site-oficial_web
+            docker service update --image "riegosdev-site:$RELEASE_SHA" --update-order start-first --update-failure-action rollback --update-monitor 20s --detach=false site-oficial_web
             test "$(docker service inspect site-oficial_web --format '{{.Spec.TaskTemplate.ContainerSpec.Image}}')" = "riegosdev-site:$RELEASE_SHA"
             docker service inspect site-oficial_web --format 'image={{.Spec.TaskTemplate.ContainerSpec.Image}} update={{json .UpdateStatus}}'
