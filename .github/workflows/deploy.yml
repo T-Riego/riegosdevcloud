@@ -32,12 +32,14 @@ jobs:
       - run: npm run build
         env:
           VITE_CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+          VITE_GOOGLE_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
       - name: Verify the approved light page and exclude the refactor
         working-directory: .
         env:
           CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
         run: |
-          docker build --build-arg NEXT_PUBLIC_CLARITY_PROJECT_ID="$CLARITY_PROJECT_ID" -t riegosdev-ci .
+          docker build --build-arg NEXT_PUBLIC_CLARITY_PROJECT_ID="$CLARITY_PROJECT_ID" --build-arg NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION="$GOOGLE_SITE_VERIFICATION" -t riegosdev-ci .
           docker run --detach --name riegosdev-smoke -p 127.0.0.1:4188:3000 riegosdev-ci
           for attempt in $(seq 1 30); do
             if curl --fail --silent http://127.0.0.1:4188/ > /dev/null; then break; fi
@@ -76,12 +78,13 @@ jobs:
         uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         env:
           CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
           RELEASE_SHA: ${{ github.sha }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          envs: CLARITY_PROJECT_ID,RELEASE_SHA
+          envs: CLARITY_PROJECT_ID,GOOGLE_SITE_VERIFICATION,RELEASE_SHA
           command_timeout: 20m
           script: |
             set -eu
@@ -91,7 +94,7 @@ jobs:
             release_dir="$(mktemp -d /opt/riegosdev-release.XXXXXX)"
             git archive --format=tar --output="$release_dir/source.tar" "$RELEASE_SHA"
             tar -xf "$release_dir/source.tar" -C "$release_dir"
-            docker build --build-arg NEXT_PUBLIC_CLARITY_PROJECT_ID="$CLARITY_PROJECT_ID" --label org.opencontainers.image.revision="$RELEASE_SHA" -t "riegosdev-site:$RELEASE_SHA" "$release_dir"
+            docker build --build-arg NEXT_PUBLIC_CLARITY_PROJECT_ID="$CLARITY_PROJECT_ID" --build-arg NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION="$GOOGLE_SITE_VERIFICATION" --label org.opencontainers.image.revision="$RELEASE_SHA" -t "riegosdev-site:$RELEASE_SHA" "$release_dir"
             docker service update --image "riegosdev-site:$RELEASE_SHA" --update-order start-first --update-failure-action rollback --update-monitor 20s --detach=false site-oficial_web
             test "$(docker service inspect site-oficial_web --format '{{.Spec.TaskTemplate.ContainerSpec.Image}}')" = "riegosdev-site:$RELEASE_SHA"
             docker service inspect site-oficial_web --format 'image={{.Spec.TaskTemplate.ContainerSpec.Image}} update={{json .UpdateStatus}}'
