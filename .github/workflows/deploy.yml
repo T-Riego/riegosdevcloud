@@ -41,7 +41,10 @@ jobs:
           CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
           GOOGLE_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
         run: |
-          docker build --build-arg VITE_GA4_ID="$VITE_GA4_ID" --build-arg NEXT_PUBLIC_CLARITY_PROJECT_ID="$CLARITY_PROJECT_ID" --build-arg NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION="$GOOGLE_SITE_VERIFICATION" -t riegosdev-ci .
+          build_site() {
+            docker build --build-arg REGISTRY_PREFIX="$1" --build-arg VITE_GA4_ID="$VITE_GA4_ID" --build-arg NEXT_PUBLIC_CLARITY_PROJECT_ID="$CLARITY_PROJECT_ID" --build-arg NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION="$GOOGLE_SITE_VERIFICATION" -t riegosdev-ci .
+          }
+          build_site "" || build_site "mirror.gcr.io/"
           docker run --detach --name riegosdev-smoke -p 127.0.0.1:4188:3000 riegosdev-ci
           for attempt in $(seq 1 30); do
             if curl --fail --silent http://127.0.0.1:4188/ > /dev/null; then break; fi
@@ -97,7 +100,10 @@ jobs:
             release_dir="$(mktemp -d /opt/riegosdev-release.XXXXXX)"
             git archive --format=tar --output="$release_dir/source.tar" "$RELEASE_SHA"
             tar -xf "$release_dir/source.tar" -C "$release_dir"
-            docker build --build-arg VITE_GA4_ID="$VITE_GA4_ID" --build-arg NEXT_PUBLIC_CLARITY_PROJECT_ID="$CLARITY_PROJECT_ID" --build-arg NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION="$GOOGLE_SITE_VERIFICATION" --label org.opencontainers.image.revision="$RELEASE_SHA" -t "riegosdev-site:$RELEASE_SHA" "$release_dir"
+            build_site() {
+              docker build --build-arg REGISTRY_PREFIX="$1" --build-arg VITE_GA4_ID="$VITE_GA4_ID" --build-arg NEXT_PUBLIC_CLARITY_PROJECT_ID="$CLARITY_PROJECT_ID" --build-arg NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION="$GOOGLE_SITE_VERIFICATION" --label org.opencontainers.image.revision="$RELEASE_SHA" -t "riegosdev-site:$RELEASE_SHA" "$release_dir"
+            }
+            build_site "" || build_site "mirror.gcr.io/"
             docker service update --image "riegosdev-site:$RELEASE_SHA" --update-order start-first --update-failure-action rollback --update-monitor 20s --detach=false site-oficial_web
             test "$(docker service inspect site-oficial_web --format '{{.Spec.TaskTemplate.ContainerSpec.Image}}')" = "riegosdev-site:$RELEASE_SHA"
             docker service inspect site-oficial_web --format 'image={{.Spec.TaskTemplate.ContainerSpec.Image}} update={{json .UpdateStatus}}'

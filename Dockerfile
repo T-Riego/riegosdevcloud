@@ -1,4 +1,5 @@
-FROM node:24-alpine AS builder
+ARG REGISTRY_PREFIX=""
+FROM ${REGISTRY_PREFIX}library/node:24-alpine AS builder
 WORKDIR /app
 COPY approved-site/package.json approved-site/package-lock.json ./
 RUN npm ci
@@ -10,7 +11,7 @@ ENV VITE_GOOGLE_SITE_VERIFICATION=$NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 ARG VITE_GA4_ID
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM ${REGISTRY_PREFIX}nginxinc/nginx-unprivileged:stable-alpine
 COPY approved-site/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist/ /usr/share/nginx/html/
 EXPOSE 3000
