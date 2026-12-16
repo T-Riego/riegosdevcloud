@@ -68,6 +68,11 @@ export function startPilot(startClarity) {
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
+    tag("set", {
+      page_location: path(),
+      page_referrer: referrer(),
+      send_page_view: false,
+    });
     tag("js", new Date());
     const campaign = {};
     const query = new URLSearchParams(location.search);
