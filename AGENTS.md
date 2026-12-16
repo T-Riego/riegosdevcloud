@@ -22,3 +22,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Piloto de desempenho Riegos Dev
+Testes locais a partir de main em approved-site. Preservar o Next da raiz, os metadados e o visual. Painel privado separado de dist com dados reais ou lacunas identificadas. Não publicar, alterar contas ou acionar pipeline de produção. Não incluir segredos, dados pessoais ou tráfego sintético nos totais reais. Testar consentimento, cliques e build.
+Piloto GA4 de dezembro. Usar o fluxo web da Riegos Dev no ambiente local. Manter o painel voltado ao cliente sem Clarity, preservar a tag de produção e validar o domínio no Search Console.
+Publicação autorizada por Tiago em 16/12/2026. Publicar GA4 com consentimento no site oficial via main. Manter relatório privado externo e arquivos locais de teste fora do GitHub e da VPS.
