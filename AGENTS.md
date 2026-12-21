@@ -31,3 +31,4 @@ Publicação autorizada por Tiago em 16/12/2026. Publicar GA4 com consentimento 
 ## Ajuste mobile do Pip Pop
 
 Use a main oficial e o diretório approved-site como base. A prévia riegos-dev-ponto-preview.blackblock4.chatgpt.site é referência somente para o layout mobile do hero e para o trajeto do Pip Pop do topo ao Pipeline. Preserve os textos, CTAs e seus destinos, galeria, Growth, páginas legais, analytics e SEO da main. Adapte a passagem pela esquerda do conteúdo e do telefone, a centralização acima do monitor e a andadinha na troca para o Pipeline. Valide build, testes e rolagem em celular antes de enviar uma PR para main.
+Na revisão final, use Pipop no cursor. Sobre o mascote, o círculo laranja mede 36 px e o nome fica centralizado em texto de 9 px.
