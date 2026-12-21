@@ -10,7 +10,7 @@ function al() {
     className: `relative flex min-h-[100svh] flex-col px-[var(--pad)] pt-24 sm:pt-32`,
     children: [
       (0, $.jsxs)(`div`, {
-        className: `relative grid flex-1 items-center gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10`,
+        className: `riegos-hero-layout relative grid flex-1 items-center gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10`,
         children: [
           (0, $.jsxs)(`div`, {
             className: `relative z-10 max-w-[760px]`,
@@ -41,7 +41,7 @@ function al() {
               }),
               (0, $.jsx)(`p`, {
                 "data-hero": !0,
-                className: `mt-6 max-w-[520px] text-[17px] leading-[1.5] text-mute sm:mt-8 sm:text-[20px]`,
+                className: `riegos-hero-description mt-6 max-w-[520px] text-[17px] leading-[1.5] text-mute sm:mt-8 sm:text-[20px]`,
                 children: [
                   `Com o `,
                   (0, $.jsx)(`strong`, {
@@ -53,7 +53,7 @@ function al() {
               }),
               (0, $.jsxs)(`div`, {
                 "data-hero": !0,
-                className: `mt-8 flex flex-wrap items-center gap-2.5 sm:mt-10 sm:gap-3`,
+                className: `riegos-hero-actions mt-8 flex flex-wrap items-center gap-2.5 sm:mt-10 sm:gap-3`,
                 children: [
                   (0, $.jsx)(rl, {
                     href: `https://wa.me/5531988969661?text=Ol%C3%A1%21%20Quero%20saber%20como%20o%20Conecta%20Seguro%20pode%20ajudar%20no%20atendimento%20da%20minha%20equipe.`,
@@ -73,7 +73,7 @@ function al() {
             ],
           }),
           (0, $.jsx)(`div`, {
-            className: `relative flex h-full min-h-[210px] items-end justify-center pb-2 lg:min-h-0 lg:items-center lg:pb-0`,
+            className: `riegos-hero-mascot relative flex h-full min-h-[210px] items-end justify-center pb-2 lg:min-h-0 lg:items-center lg:pb-0`,
             children: (0, $.jsx)(il, {
               id: `hero`,
               className: `aspect-[1.32] w-[min(78vw,330px)] lg:w-[min(38vw,600px)]`,
@@ -82,7 +82,7 @@ function al() {
         ],
       }),
       (0, $.jsxs)(`div`, {
-        className: `relative mt-4 pb-6 sm:pb-8`,
+        className: `riegos-hero-floor relative mt-4 pb-6 sm:pb-8`,
         children: [(0, $.jsx)(`div`, { "data-floor": !0, className: `rule` })],
       }),
     ],

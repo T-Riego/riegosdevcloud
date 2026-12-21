@@ -831,10 +831,12 @@ html:has(.riegos-project-modal[open]) .riegos-cursor {
   .conecta-mobile {
     padding-top: 0;
   }
-  .conecta-monitor-heading > span {
-    max-width: 43%;
-    font-size: 0.77rem;
+  .conecta-monitor-heading {
+    height: calc(var(--conecta-mascot-height) + 2rem);
+    justify-content: center;
   }
+  .conecta-monitor-heading > span { text-align: center; font-size: .77rem; }
+  .conecta-monitor-mascot { bottom: 1.4rem; }
   .conecta-chat {
     font-size: 0.85rem;
   }
@@ -893,4 +895,39 @@ html:has(.riegos-project-modal[open]) .riegos-cursor {
 .riegos-footer-logo {
   height: 21px;
   width: auto;
+}
+
+@media (max-width: 639px) {
+  #topo { padding-top: clamp(4.75rem, 11svh, 5.5rem); }
+  #topo .riegos-hero-layout {
+    grid-template-rows: max-content minmax(min(30svh, 12rem), 1fr);
+    gap: clamp(.5rem, 1.8svh, .875rem);
+  }
+  #topo .eyebrow { margin-bottom: .75rem; }
+  #hero-title { font-size: clamp(2.15rem, 10.6vw, 2.875rem); }
+  #topo .riegos-hero-description { margin-top: 1rem; font-size: 1rem; line-height: 1.4; }
+  #topo .riegos-hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+    gap: .5rem;
+    margin-top: 1.25rem;
+  }
+  #topo .riegos-hero-actions a {
+    min-height: 44px;
+    height: auto;
+    gap: .4rem;
+    padding: .35rem clamp(.5rem, 2.4vw, .875rem);
+    font-size: clamp(.8125rem, 3.65vw, .9375rem);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  #topo .riegos-hero-mascot { min-height: 0; align-items: center; padding-bottom: 0; }
+  #topo .riegos-hero-mascot .cutu-anchor { width: min(69vw, 17rem, 44svh); }
+  #topo .riegos-hero-floor { margin-top: 0; padding-bottom: .875rem; }
+}
+
+@media (max-width: 720px) {
+  .conecta-intro,
+  .conecta-demo-controls { margin-inline-start: clamp(3.5rem, 18vw, 5rem); }
+  .conecta-demo-controls button { padding-inline: .85rem; font-size: clamp(.875rem, 3.7vw, 1rem); }
 }

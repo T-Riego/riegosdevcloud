@@ -40,8 +40,8 @@ function Rl() {
           e !== o &&
             ((o = e),
             K.to(n, {
-              width: e ? 84 : 12,
-              height: e ? 84 : 12,
+              width: e ? 36 : 12,
+              height: e ? 36 : 12,
               duration: 0.45,
               ease: `expo.out`,
             }),
@@ -69,8 +69,9 @@ function Rl() {
       className: `riegos-cursor pointer-events-none fixed left-0 top-0 z-[70] hidden size-3 place-items-center rounded-full bg-ember [@media(pointer:fine)]:grid motion-reduce:!hidden`,
       children: (0, $.jsx)(`span`, {
         ref: t,
-        className: `text-[13px] font-medium text-ink opacity-0`,
-        children: `Ponto`,
+        className: `text-ink opacity-0`,
+        style: { fontSize: 9, fontWeight: 700, lineHeight: 1, whiteSpace: "nowrap" },
+        children: "Pipop",
       }),
     })
   );
