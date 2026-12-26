@@ -453,7 +453,7 @@ export function createConectaDemo(
       const target =
         location.hash === "#pipeline" || location.hash === "#recursos"
           ? pipelineAnchor.current
-          : location.hash === "#onde"
+          : location.hash === "#onde" || location.hash === "#conecta-seguro"
             ? section
             : null;
       const deepLink = target
@@ -523,13 +523,13 @@ export function createConectaDemo(
         { className: "conecta-wrap" },
         h(
           "div",
-          { className: "conecta-intro" },
+          { id: "conecta-seguro", className: "conecta-intro" },
           h("p", { className: "conecta-kicker" }, "Conecta Seguro"),
           h("h2", { id: "onde-title" }, "Do WhatsApp ao CRM."),
           h(
             "p",
             { className: "conecta-summary" },
-            "Veja a mensagem de cotação chegar no WhatsApp e virar um novo lead no CRM do Conecta Seguro.",
+            "O Conecta Seguro é um software da Riegos Dev para associações de proteção veicular. A IA atende pelo WhatsApp, calcula a cotação com a FIPE e a tabela da associação e registra a proposta no CRM. A equipe comercial conduz a adesão.",
           ),
         ),
         h(
