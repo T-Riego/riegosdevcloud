@@ -471,3 +471,16 @@
   .about .intro:has(.pipop-live) > p { grid-column: 1; }
   .about .intro .pipop-live { margin-right: clamp(24px, 2.6vw, 48px); }
 }
+
+/* Keep the compact header stable before the module installs the toggle. */
+@media (max-width: 1200px) and (scripting: enabled) {
+  .about header > .inner-nav:not(#rd-links) { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pipop-live:not(:has(canvas)) img {
+    animation: pipop-breathe 3.9s ease-in-out infinite;
+  }
+}
+@keyframes pipop-breathe {
+  50% { transform: translateY(-3px) rotate(2deg); }
+}

@@ -146,3 +146,30 @@ for (const route of ["/sobre", "/solucoes", "/automacao", "/calculadora-rampa"])
     await expect(canvas).toBeVisible();
   });
 }
+
+test("menu estável e Pipop progressivo no celular", async ({ browser }) => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+  });
+  let unlock;
+  const gate = new Promise(resolve => { unlock = resolve; });
+  await page.route("**/about-pipop-*.js", async route => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto("/calculadora-rampa", { waitUntil: "commit" });
+  const header = page.locator("header");
+  await expect(header).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const before = await header.boundingBox();
+  unlock();
+  const menu = page.getByRole("button", { name: "Abrir menu" });
+  await menu.tap();
+  expect((await header.boundingBox()).height).toBe(before.height);
+  await page.getByRole("button", { name: "Fechar menu" }).tap();
+  const canvas = page.locator(".pipop-live canvas");
+  await expect(canvas).toHaveCount(0);
+  await page.getByRole("button", { name: "Interagir com o Pipop" }).tap();
+  await expect(canvas).toBeVisible({ timeout: 15000 });
+  await page.close();
+});
