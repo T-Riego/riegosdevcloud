@@ -45,6 +45,14 @@ const meta = (page, key) =>
   page.match(
     new RegExp(`<meta[^>]+(?:name|property)="${key}"[^>]+content="([^"]+)"`),
   )?.[1];
+const verification = process.env.GOOGLE_SITE_VERIFICATION;
+if (verification) {
+  const head = html.split("</head>")[0];
+  assert.ok(
+    meta(head, "google-site-verification") === verification,
+    "Google Search Console verification missing or incorrect in the home page head",
+  );
+}
 for (const path of [
   "/",
   "/sobre",
