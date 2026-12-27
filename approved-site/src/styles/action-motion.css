@@ -60,3 +60,17 @@ html[data-theme="dark"] .rd-action {
     transform: none;
   }
 }
+
+.riegos-project-copy .rd-action {
+  gap: 0.5rem;
+  padding-inline: clamp(0.35rem, calc(50% - 4.375rem), 0.9rem);
+  max-width: 100%;
+  --arrow-color: #ac3915;
+}
+.riegos-project-copy .rd-arrow {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+html[data-theme="dark"] .riegos-project-copy .rd-action {
+  --arrow-color: #ffad89;
+}

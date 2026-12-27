@@ -99,10 +99,12 @@ export function createRiegosGrowth(React, useGrowthReveal) {
                 {
                   type: "button",
                   "aria-haspopup": "dialog",
+                  className: "rd-action",
                   "aria-label": "Ver demonstração de " + showcase.name,
                   onClick: () => setOpened(true),
                 },
                 "Ver demonstração",
+                h("span", { className: "rd-arrow", "aria-hidden": "true" }),
               ),
             ),
           ),

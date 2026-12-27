@@ -140,6 +140,27 @@
 .about main > section > div > * + * {
   margin-top: 18px;
 }
+.about .consultation .pill {
+  margin-top: 16px;
+  max-width: 100%;
+}
+.about .contact-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.about .contact-channel svg {
+  flex: none;
+}
+.about #reformulacao p + p,
+.about #posicionamento-digital p + p {
+  margin-top: 12px;
+}
+.about :is(#reformulacao, #posicionamento-digital) > a {
+  display: inline-block;
+  margin-top: 12px;
+}
 .about #contato {
   border: 0;
 }

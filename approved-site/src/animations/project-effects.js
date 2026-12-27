@@ -25,6 +25,9 @@ export function installProjectEffects() {
     const box = card.getBoundingClientRect();
     const x = clamp((event.clientX - box.left) / box.width);
     const y = clamp((event.clientY - box.top) / box.height);
+    card.style.setProperty("--rd-center", card.clientWidth / 2 + "px");
+    card.style.setProperty("--rd-dx", (x - 0.5) * 6 + "px");
+    card.style.setProperty("--rd-dy", (y - 0.5) * 4 + "px");
     card.style.setProperty("--rd-x", x * 100 + "%");
     card.style.setProperty("--rd-y", y * 100 + "%");
     card.style.setProperty("--rd-rx", (0.5 - y) * 3 + "deg");

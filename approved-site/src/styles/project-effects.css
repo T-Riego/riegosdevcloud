@@ -54,39 +54,54 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .riegos-project {
+  /* The surface, photo and edge share a pivot. Text keeps its own flat layer. */
+  .riegos-project-grid > .riegos-project {
+    --rd-surface: #fffaf2;
+    --rd-line: #17191e1a;
+    --rd-duration: 1s;
+    overflow: visible;
+    background: transparent;
+    border-color: transparent;
+  }
+  html[data-theme="dark"] .riegos-project-grid > .riegos-project {
+    --rd-surface: #25241ff5;
+    --rd-line: #fff5df29;
+    --rd-glint: #ffffff06;
+    background: transparent;
+    border-color: transparent;
+  }
+  .riegos-project.rd-tilt {
+    --rd-duration: 400ms;
+    --rd-plane: perspective(1000px) translate(var(--rd-dx), var(--rd-dy))
+      rotateX(var(--rd-rx)) rotateY(var(--rd-ry)) scale(1.008);
+  }
+  .riegos-project::before,
+  .riegos-project::after,
+  .riegos-project > img {
+    transform: var(--rd-plane, none);
     transition:
-      transform 1s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 300ms;
+      transform var(--rd-duration) cubic-bezier(.22, 1, .36, 1),
+      box-shadow 300ms, opacity 250ms;
+  }
+  .riegos-project-grid .riegos-project > img {
+    transform-origin: var(--rd-center, 50%) 50%;
+    border-radius: calc(1rem - 1px) 0 0 calc(1rem - 1px);
   }
   .riegos-project::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -1px;
     z-index: -1;
+    border: 1px solid var(--rd-line);
     border-radius: inherit;
     pointer-events: none;
-    background: radial-gradient(
-      ellipse 210px 160px at var(--rd-x, 50%) var(--rd-y, 50%),
-      var(--rd-glint, #fff) 8%,
-      #ff893909 54%,
-      transparent
-    );
-    opacity: 0;
-    transition: opacity 300ms;
-  }
-  html[data-theme="dark"] .riegos-project {
-    --rd-glint: #ffffff0d;
-  }
-  .riegos-project.rd-tilt {
-    transform: perspective(1000px) rotateX(var(--rd-rx)) rotateY(var(--rd-ry))
-      scale(1.008);
-    transition-duration: 400ms, 300ms;
-    box-shadow:
-      0 12px 28px #2519090e,
-      0 2px 5px #25190906;
+    background: var(--rd-surface);
   }
   .riegos-project.rd-tilt::before {
-    opacity: 1;
+    background-image: radial-gradient(
+      ellipse 210px 160px at var(--rd-x) var(--rd-y),
+      var(--rd-glint, #ffffff80) 8%, #ff893909 54%, transparent
+    );
+    box-shadow: 0 12px 28px #2519090e, 0 2px 5px #25190906;
   }
 }

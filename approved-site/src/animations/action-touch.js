@@ -9,7 +9,7 @@ if (typeof window !== "undefined") {
   const passive = { passive: true, capture: true };
   window.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || event.pointerType !== "touch") return;
-    const link = event.target.closest?.("a.rd-action, .about a.pill");
+    const link = event.target.closest?.("a.rd-action, button.rd-action, .about a.pill");
     if (!link) return;
     pressed = { link, id: event.pointerId };
     link.setAttribute("data-rd-pressed", "");

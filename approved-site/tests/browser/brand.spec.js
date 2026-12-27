@@ -68,8 +68,12 @@ test("o menu compacto conecta o portfólio às soluções e aos fluxos", async (
     page.getByText("Conversar sobre o sistema atual", { exact: false }),
   ).toBeVisible();
   await page.locator('.inner-nav a[href="/automacao"]').click();
-  await page.getByText("Academia", { exact: true }).click();
-  await expect(page.getByText("Escolha da unidade")).toBeVisible();
+  await page.getByText("Loja virtual", { exact: true }).click();
+  await expect(page.getByText("Carrinho abandonado")).toBeVisible();
+  await page.getByText("Clínica", { exact: true }).click();
+  await expect(page.getByText("Carrinho abandonado")).toBeHidden();
+  await expect(page.locator("#clinica .flow li")).toHaveCount(5);
+  await expect(page.getByText("Conferência final pela recepção")).toBeVisible();
   await expect(page.getByText("Consulta ao estoque")).toBeHidden();
   await expect(page.locator('.inner-nav a[href="/calculadora-rampa"]')).toHaveCount(0);
   await page.locator('.inner-nav a[href="/solucoes"]').click();
