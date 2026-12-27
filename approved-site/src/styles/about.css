@@ -333,8 +333,12 @@
 .calculadora-rampa .intro h1 {
   font-size: clamp(48px, 6vw, 84px);
 }
-.ramp:not([hidden]) {
-  display: grid;
+.ramp:not([hidden]) { display: grid; }
+@media (scripting: enabled) {
+  /* Reserve the calculator before the module enables its controls. */
+  .ramp[hidden] { display: grid; visibility: hidden; }
+}
+.ramp {
   grid-template-columns: 1fr 1.1fr;
   background: #fffdf7;
   border: 1px solid #24252229;
@@ -433,7 +437,7 @@
   .calculadora-rampa .intro h1 {
     font-size: clamp(32px, 9.8vw, 58px);
   }
-  .ramp:not([hidden]) {
+  .ramp {
     grid-template-columns: 1fr;
   }
   .ramp-preview svg {

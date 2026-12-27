@@ -162,8 +162,12 @@ test("menu estável e Pipop progressivo no celular", async ({ browser }) => {
   await expect(header).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   const before = await header.boundingBox();
+  const formula = page.locator("#formula");
+  const initialTop = (await formula.boundingBox()).y;
   unlock();
   const menu = page.getByRole("button", { name: "Abrir menu" });
+  await expect(page.locator(".ramp")).toBeVisible();
+  expect((await formula.boundingBox()).y).toBeCloseTo(initialTop, 0);
   await menu.tap();
   expect((await header.boundingBox()).height).toBe(before.height);
   await page.getByRole("button", { name: "Fechar menu" }).tap();
