@@ -8,11 +8,11 @@ function il({ id: e, className: t, style: n }) {
     "aria-hidden": `true`,
     children: (0, $.jsx)(`img`, {
       className: `cutu-static`,
-      src: `/img/duotone-static.webp`,
+      src: e === "hero" ? "/img/pipop-hero.webp" : "/img/duotone-static.webp",
       alt: ``,
-      width: 388,
-      height: 265,
-      loading: `lazy`,
+      width: e === "hero" ? 468 : 388,
+      height: e === "hero" ? 355 : 265,
+      loading: e === "hero" ? "eager" : "lazy",
       decoding: `async`,
     }),
   });

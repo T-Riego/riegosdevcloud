@@ -1,0 +1,62 @@
+/* Use the existing icon slot so the capsule keeps its original width. */
+:is(.rd-action, .about .pill) {
+  --arrow-color: #ff976d;
+  --arrow-ease: cubic-bezier(.22, 1, .36, 1);
+  transition: transform 160ms var(--arrow-ease), background-color 200ms, color 200ms;
+}
+html[data-theme="dark"] .rd-action {
+  --arrow-color: #b63c15;
+}
+.rd-action > .rd-arrow,
+.rd-action.riegos-project-live::before {
+  order: 1;
+  flex: none;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 11 11 1M1 1h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.rd-action > .rd-arrow,
+.rd-action.riegos-project-live::before,
+.about .pill span[aria-hidden] {
+  display: inline-block;
+  transform: var(--arrow-position, none);
+  color: var(--arrow-highlight, #ff633d);
+  transition: transform var(--arrow-time, 250ms) var(--arrow-ease), color 200ms;
+}
+.about .pill span[aria-hidden] {
+  color: var(--arrow-highlight, inherit);
+}
+:is(.rd-action, .about .pill):focus-visible {
+  outline: 2px solid #c54b20;
+  outline-offset: 4px;
+  --arrow-position: var(--arrow-hover, translate(3px, -3px));
+  --arrow-highlight: var(--arrow-color);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.rd-action, .about .pill):hover {
+    --arrow-position: var(--arrow-hover, translate(3px, -3px));
+    --arrow-highlight: var(--arrow-color);
+  }
+}
+:is(.rd-action, .about .pill):is(:active, [data-rd-pressed]) {
+  transform: scale(.98);
+  transition-duration: 80ms;
+  --arrow-time: 80ms;
+  --arrow-position: translate(2px, -2px);
+  --arrow-highlight: var(--arrow-color);
+}
+.about .pill[href="#contato"] {
+  --arrow-hover: translateY(3px);
+}
+.about .pill[href="#contato"]:is(:active, [data-rd-pressed]) {
+  --arrow-position: translateY(2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.rd-action, .about .pill),
+  :is(.rd-action, .about .pill):is(:active, [data-rd-pressed]),
+  .rd-action > .rd-arrow,
+  .rd-action.riegos-project-live::before,
+  .about .pill span[aria-hidden] {
+    transition: none;
+    transform: none;
+  }
+}

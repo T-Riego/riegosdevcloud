@@ -1,6 +1,57 @@
 import { React as o, jsx as $ } from "../runtime/react.js";
 import { classNames as tl } from "../utils/classNames.js";
 import { brandLogo } from "../theme.js";
+const pages = [
+  ["/sobre", "Sobre"],
+  ["/solucoes", "Soluções"],
+  ["/automacao", "Automação"],
+  ["#onde", "Conecta Seguro"],
+  ["#projetos", "Projetos"],
+];
+
+function PageLinks() {
+  const [open, setOpen] = o.useState(false);
+  const trigger = o.useRef(null);
+  const container = o.useRef(null);
+  o.useEffect(() => {
+    if (!open) return;
+    function closeOutside(event) {
+      if (!container.current?.contains(event.target)) setOpen(false);
+    }
+    function onKey(event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  return $.jsxs("div", {
+    className: "rd-pages", ref: container,
+    children: [
+      $.jsx("button", {
+        type: "button", ref: trigger, "aria-controls": "rd-links",
+        "aria-label": open ? "Fechar menu" : "Abrir menu",
+        "aria-expanded": open, onClick: () => setOpen(!open),
+        children: $.jsx("span", {"aria-hidden": true, children: open ? "×" : "☰"}),
+      }),
+      $.jsx("div", {
+        id: "rd-links", className: open ? "is-open" : "",
+        children: pages.map(([href, label]) => $.jsx("a", {
+          href, children: label, onClick: () => setOpen(false),
+        }, href)),
+      }),
+    ],
+  });
+}
+
 function nl() {
   let [e, t] = (0, o.useState)(!1);
   return (
@@ -48,24 +99,15 @@ function nl() {
           (0, $.jsxs)(`div`, {
             className: `flex items-center gap-1 sm:gap-2`,
             children: [
-              (0, $.jsx)(`a`, {
-                href: `#onde`,
-                className: `hidden rounded-full px-4 py-2 text-[15px] text-ink/70 transition-colors hover:text-ink md:inline-block`,
-                children: `Conecta Seguro`,
-              }),
-              (0, $.jsx)(`a`, {
-                href: `#projetos`,
-                className: `hidden rounded-full px-4 py-2 text-[15px] text-ink/70 transition-colors hover:text-ink md:inline-block`,
-                children: `Projetos`,
-              }),
+              $.jsx(PageLinks, {}),
               (0, $.jsxs)(`a`, {
-                href: `https://wa.me/5531988969661?text=Ol%C3%A1%21%20Quero%20saber%20como%20o%20Conecta%20Seguro%20pode%20ajudar%20no%20atendimento%20da%20minha%20equipe.`,
+                href: `https://wa.me/5531988969661?text=Ol%C3%A1%21%20Quero%20conversar%20sobre%20um%20projeto%20com%20a%20Riegos%20Dev.`,
                 "aria-label": `Falar no WhatsApp`,
-                className: `ml-1 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-[14px] font-medium text-ivory transition-colors hover:bg-[#262932] sm:h-11 sm:px-5 sm:text-[15px]`,
+                className: `rd-action ml-1 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-[14px] font-medium text-ivory transition-colors hover:bg-[#262932] sm:h-11 sm:px-5 sm:text-[15px]`,
                 children: [
                   (0, $.jsx)(`span`, {
                     "aria-hidden": `true`,
-                    className: `size-2 rounded-full bg-ember`,
+                    className: `rd-arrow size-2`,
                   }),
                   (0, $.jsxs)(`span`, { children: [(0, $.jsx)(`span`, { className: `riegos-header-whatsapp-verb`, children: `Falar no ` }), `WhatsApp`] }),
                 ],

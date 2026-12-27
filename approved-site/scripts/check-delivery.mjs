@@ -27,6 +27,9 @@ for (const path of [
   "/img/projetos/protecao-veicular-charon-bg.mp4",
   "/runtime/mascot-stages.js",
   "/models/riegos/duotone.glb",
+  "/models/riegos/duotone.glb.pack",
+  "/runtime/mascot-model.js",
+  "/img/pipop-hero.webp",
   "/robots.txt",
   "/sitemap.xml",
   "/privacidade",
@@ -42,7 +45,16 @@ const meta = (page, key) =>
   page.match(
     new RegExp(`<meta[^>]+(?:name|property)="${key}"[^>]+content="([^"]+)"`),
   )?.[1];
-for (const path of ["/", "/privacidade", "/termos", "/exclusao-de-dados"]) {
+for (const path of [
+  "/",
+  "/sobre",
+  "/solucoes",
+  "/automacao",
+  "/calculadora-rampa",
+  "/privacidade",
+  "/termos",
+  "/exclusao-de-dados",
+]) {
   const page =
     path === "/" ? html : await (await fetch(new URL(path, base))).text();
   const canonical = `https://riegosdev.cloud${path}`;
@@ -72,7 +84,8 @@ for (const path of ["/", "/privacidade", "/termos", "/exclusao-de-dados"]) {
     )[1],
   );
   const webpage = graph["@graph"].find(
-    (entity) => entity["@type"] === "WebPage",
+    (entity) =>
+      entity["@type"] === (path === "/sobre" ? "AboutPage" : "WebPage"),
   );
   assert.equal(webpage.url, canonical, `${path}: schema URL`);
   assert.deepEqual(
@@ -80,7 +93,16 @@ for (const path of ["/", "/privacidade", "/termos", "/exclusao-de-dados"]) {
     ["Tiago Riêgo", "Daniel Riêgo"],
     `${path}: authors`,
   );
-  if (path !== "/") {
+  if (path === "/sobre") {
+    assert.match(page, /<h1\b/);
+    assert.ok(page.includes('href="/#conecta-seguro"'));
+  } else if (["/solucoes", "/automacao", "/calculadora-rampa"].includes(path)) {
+    assert.equal((page.match(/<h1\b/g) || []).length, 1);
+    assert.ok(page.includes('href="/sobre"'));
+    assert.ok(
+      graph["@graph"].some((node) => node["@id"] === webpage.mainEntity["@id"]),
+    );
+  } else if (path !== "/") {
     assert.match(page, /<h1\b/);
     assert.ok(
       page.includes("Meta") && page.includes("LGPD"),

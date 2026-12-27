@@ -1,0 +1,92 @@
+@property --rd-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes rd-card-edge {
+  from {
+    --rd-angle: 0deg;
+  }
+  to {
+    --rd-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .riegos-project-grid > .riegos-project {
+    position: relative;
+    isolation: isolate;
+  }
+  @supports (mask-composite: exclude) {
+    .riegos-project::after {
+      content: "";
+      position: absolute;
+      /* The card clips at its padding edge. Keep the hairline inside it. */
+      inset: 0;
+      z-index: 1;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      --rd-angle: var(--rd-scroll, 0deg);
+      background: conic-gradient(
+        from var(--rd-angle),
+        transparent 55%,
+        #a84426 70%,
+        #ff633d 84%,
+        #ffc394 96%,
+        transparent
+      );
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 250ms;
+    }
+    .riegos-project.rd-reading::after {
+      opacity: 0.72;
+    }
+    .riegos-project.rd-tilt::after {
+      opacity: 0.72;
+      animation: rd-card-edge 4.5s linear infinite;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .riegos-project {
+    transition:
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 300ms;
+  }
+  .riegos-project::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 210px 160px at var(--rd-x, 50%) var(--rd-y, 50%),
+      var(--rd-glint, #fff) 8%,
+      #ff893909 54%,
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+  html[data-theme="dark"] .riegos-project {
+    --rd-glint: #ffffff0d;
+  }
+  .riegos-project.rd-tilt {
+    transform: perspective(1000px) rotateX(var(--rd-rx)) rotateY(var(--rd-ry))
+      scale(1.008);
+    transition-duration: 400ms, 300ms;
+    box-shadow:
+      0 12px 28px #2519090e,
+      0 2px 5px #25190906;
+  }
+  .riegos-project.rd-tilt::before {
+    opacity: 1;
+  }
+}

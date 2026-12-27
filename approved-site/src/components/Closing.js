@@ -72,6 +72,14 @@ export function createRiegosClosing(
             className: "hover:text-ink",
             children: "Voltar ao topo",
           }),
+          jsx("a", {
+            href: "/sobre",
+            className: "hover:text-ink",
+            children: "Sobre a Riegos Dev",
+          }),
+          jsx("a", { href: "/solucoes", children: "Soluções" }),
+          jsx("a", { href: "/automacao", children: "Automação" }),
+          jsx("a", { href: "/calculadora-rampa", children: "Calculadora de rampas" }),
           jsxs("nav", {
             "aria-label": "Documentos legais",
             className: "riegos-legal-links",

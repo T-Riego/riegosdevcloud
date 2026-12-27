@@ -544,6 +544,7 @@ export function createConectaDemo(
             },
             replaying ? "Parar demonstração" : "Reproduzir demonstração",
           ),
+          h("a", { className: "rd-product-contact", href: "https://wa.me/5531988969661?text=Ol%C3%A1%21%20Quero%20saber%20como%20o%20Conecta%20Seguro%20pode%20ajudar%20no%20atendimento%20da%20minha%20equipe." }, "Falar sobre o Conecta Seguro"),
           h("p", { role: "status", "aria-atomic": true }, announcements[step]),
         ),
         h(

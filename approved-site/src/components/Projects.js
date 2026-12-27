@@ -1,7 +1,9 @@
-const projects = [
+export const projects = [
   {
     id: "3d-printers",
     name: "3D Printers",
+    question: "Como explicar uma peça personalizada pelo celular?",
+    approach: "A galeria reúne exemplos de impressão 3D. O visitante pode escolher uma referência e conversar sobre o pedido pelo WhatsApp.",
     description:
       "Site de impressão 3D personalizada, com galeria de peças e pedidos pelo WhatsApp.",
     image: "/img/projetos/3d-printers.webp",
@@ -11,6 +13,8 @@ const projects = [
   {
     id: "tour-restaurante",
     name: "Tour imersivo de restaurante",
+    question: "Como conhecer o ambiente antes de reservar?",
+    approach: "O tour permite explorar o salão. O visitante pode consultar o cardápio e acessar a reserva enquanto decide onde comer.",
     description:
       "Site que apresenta o ambiente do restaurante e dá acesso ao cardápio e à reserva.",
     image: "/img/projetos/tour-restaurante.webp",
@@ -20,6 +24,8 @@ const projects = [
   {
     id: "sushi",
     name: "Projeto Site Sushi",
+    question: "Como escolher o pedido pelo celular?",
+    approach: "No site da AYORUME, o visitante explora o cardápio e escolhe o que pedir. Quem prefere comer no local também encontra a opção de reserva.",
     description:
       "Experiência da AYORUME para explorar o cardápio, escolher pedidos e fazer reservas.",
     image: "/img/projetos/sushi.webp",
@@ -29,6 +35,8 @@ const projects = [
   {
     id: "sergio-barbosa",
     name: "Landing page Serginho Barbosa",
+    question: "Como apresentar a trajetória de um artista em uma página?",
+    approach: "A página reúne a história de Serginho Barbosa, a discografia e os vídeos. O visitante pode conhecer o artista e assistir às apresentações no mesmo lugar.",
     description:
       "Site do Serginho Barbosa com trajetória, discografia e vídeos do artista.",
     image: "/img/projetos/sergio-barbosa.webp",
@@ -38,6 +46,8 @@ const projects = [
   {
     id: "protecao-veicular",
     name: "Proteção Veicular",
+    question: "O que o motorista quer saber antes de pedir uma cotação?",
+    approach: "Esta página apresenta benefícios e coberturas a quem procura proteção para o veículo. Já o Conecta Seguro é o software que as associações usam para atender e acompanhar propostas.",
     videoSrc: "/img/projetos/protecao-veicular-charon-bg.mp4",
     muted: false,
     description:
@@ -153,6 +163,11 @@ export function createProjectDemo({
             "Fechar",
           ),
         ),
+        project.question &&
+          h("div", { className: "rd-project-context" },
+            h("p", null, h("strong", null, project.question)),
+            h("p", null, project.approach),
+          ),
         !project.videoOnly &&
           h(
             "div",
@@ -237,7 +252,7 @@ export function createProjectDemo({
           h(
             "a",
             {
-              className: "riegos-project-live",
+              className: "riegos-project-live rd-action",
               href: project.site,
               target: "_blank",
               rel: "noopener noreferrer",
@@ -315,6 +330,7 @@ export function createRiegosProjects(React, useProjectsJourney) {
               { className: "riegos-project", key: project.name },
               h("img", {
                 src: project.image,
+                fetchPriority: "low",
                 width: 432,
                 height: 768,
                 loading: "lazy",
