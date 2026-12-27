@@ -407,31 +407,24 @@
   font-weight: 600;
   font-size: 20px;
 }
-@media (max-width: 1080px) {
-  .about header {
-    flex-wrap: wrap;
-    row-gap: 8px;
-    padding-bottom: 6px;
-  }
-  .inner-nav {
+@media (max-width: 1200px) {
+  .about header { position: relative; z-index: 5; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; }
+  .about header > .pill { margin-left: auto; }
+  .about header > .inner-nav:not(#rd-links) {
     order: 3;
     flex-basis: 100%;
-    justify-content: space-between;
-    gap: 4px;
-    font-size: clamp(12px, 3.45vw, 16px);
+    flex-wrap: wrap;
+    gap: 4px 16px;
   }
-  .inner-nav a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    line-height: 1.15;
-  }
+  .about header .rd-menu-toggle + #rd-links { top: calc(100% - 6px); right: 0; }
 }
-@media (max-width: 383px) {
-  .inner-nav a[href="/#onde"] {
-    max-width: 5em;
-  }
+@media (max-width: 370px) {
+  .about header img { width: 105px; }
+  .about header > .pill { padding-inline: 12px; gap: 6px; font-size: 15px; }
+}
+@media (max-width: 760px) {
+  .about footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+  .about footer nav a { display: flex; align-items: center; min-height: 44px; }
 }
 @media (max-width: 760px) {
   .service-page .intro h1 {

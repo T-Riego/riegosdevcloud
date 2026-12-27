@@ -1,0 +1,68 @@
+.rd-menu-toggle { display: none; }
+@media (max-width: 1200px) {
+  .rd-menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    order: 2;
+    padding: 0;
+    color: inherit;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+  .rd-menu-toggle:focus-visible { outline: 2px solid currentColor; }
+  .rd-menu-toggle span,
+  .rd-menu-toggle span::before,
+  .rd-menu-toggle span::after {
+    display: block;
+    position: relative;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .rd-menu-toggle span::before,
+  .rd-menu-toggle span::after { content: ""; position: absolute; left: 0; }
+  .rd-menu-toggle span::before { transform: translateY(-7px); }
+  .rd-menu-toggle span::after { transform: translateY(7px); }
+  .rd-menu-toggle[aria-expanded=true] span { background: transparent; }
+  .rd-menu-toggle[aria-expanded=true] span::before { transform: rotate(45deg); }
+  .rd-menu-toggle[aria-expanded=true] span::after { transform: rotate(-45deg); }
+  .rd-menu-toggle + #rd-links {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: min(4vw, 28px);
+    z-index: 50;
+    display: block;
+    width: min(280px, 92vw);
+    max-height: calc(100dvh - 112px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 8px 18px;
+    border-radius: 18px;
+    border: 1px solid #8884;
+    background: var(--color-ivory, #f6f4ef);
+    color: var(--color-ink, #242522);
+    box-shadow: 0 14px 38px #17191e20;
+  }
+  .rd-menu-toggle[aria-expanded=false] + #rd-links { display: none; }
+  .rd-menu-toggle + #rd-links a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 4px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .rd-menu-toggle + #rd-links a + a { border-top: 1px solid #8883; }
+  .rd-menu-toggle + #rd-links a:is(:hover, :focus-visible, [aria-current]) {
+    text-decoration: underline;
+    text-decoration-color: #ff633d;
+    text-underline-offset: 5px;
+  }
+}

@@ -1,5 +1,8 @@
+import { installMenu } from "./mobile-menu.js";
 import "./animations/action-touch.js";
 import "./legal.js";
+
+installMenu(document.querySelector(".inner-nav"));
 
 const host = document.querySelector(".pipop-live");
 const button = host.querySelector("button");

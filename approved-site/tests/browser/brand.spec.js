@@ -50,13 +50,19 @@ for (const javaScriptEnabled of [true, false]) {
   );
 }
 
-test("a navegação visível conecta o portfólio às soluções e aos fluxos", async ({
+test("o menu compacto conecta o portfólio às soluções e aos fluxos", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  const openMenu = async () => page.getByRole("button", { name: "Abrir menu" }).click();
   const links = page.locator("#rd-links a");
+  await expect(links.first()).toBeHidden();
+  await openMenu();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toBeFocused();
+  await openMenu();
   await expect(links).toHaveText(["Sobre", "Soluções", "Automação", "Conecta Seguro", "Projetos"]);
   for (const link of await links.all()) await expect(link).toBeInViewport();
   await expect(page.locator(".riegos-project-copy svg.rd-arrow")).toHaveCount(10);
@@ -66,6 +72,7 @@ test("a navegação visível conecta o portfólio às soluções e aos fluxos", 
   await expect(
     page.getByText("Conversar sobre o sistema atual", { exact: false }),
   ).toBeVisible();
+  await openMenu();
   await page.locator('.inner-nav a[href="/automacao"]').click();
   await page.getByText("Loja virtual", { exact: true }).click();
   await expect(page.getByText("Carrinho abandonado")).toBeVisible();
@@ -75,6 +82,7 @@ test("a navegação visível conecta o portfólio às soluções e aos fluxos", 
   await expect(page.getByText("Conferência final pela recepção")).toBeVisible();
   await expect(page.getByText("Consulta ao estoque")).toBeHidden();
   await expect(page.locator('.inner-nav a[href="/calculadora-rampa"]')).toHaveCount(0);
+  await openMenu();
   await page.locator('.inner-nav a[href="/solucoes"]').click();
   await page.locator('#ferramentas a[href="/calculadora-rampa"]').click();
   await expect(page.locator("#result")).toHaveText("8,3333%");

@@ -1,3 +1,4 @@
+import { installMenu } from "../mobile-menu.js";
 import { React as o, jsx as $ } from "../runtime/react.js";
 import { classNames as tl } from "../utils/classNames.js";
 import { brandLogo } from "../theme.js";
@@ -10,7 +11,10 @@ const pages = [
 ];
 
 function PageLinks() {
+  const links = o.useRef(null);
+  o.useLayoutEffect(() => installMenu(links.current), []);
   return $.jsx("div", {
+    ref: links,
     id: "rd-links",
     children: pages.map(([href, label]) =>
       $.jsx("a", { href, children: label }, href),
