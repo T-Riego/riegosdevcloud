@@ -7,7 +7,7 @@
 html[data-theme="dark"] .rd-action {
   --arrow-color: #b63c15;
 }
-.rd-action > .rd-arrow,
+.rd-action > span.rd-arrow,
 .rd-action.riegos-project-live::before {
   order: 1;
   flex: none;
@@ -63,13 +63,16 @@ html[data-theme="dark"] .rd-action {
 
 .riegos-project-copy .rd-action {
   gap: 0.5rem;
-  padding-inline: clamp(0.35rem, calc(50% - 4.375rem), 0.9rem);
+  padding-inline: clamp(0.35rem, calc(50% - 4.5rem), 0.9rem);
   max-width: 100%;
   --arrow-color: #ac3915;
 }
-.riegos-project-copy .rd-arrow {
-  width: 0.625rem;
-  height: 0.625rem;
+.riegos-project-copy svg.rd-arrow {
+  flex: none;
+  color: var(--arrow-highlight, #d8451c);
+}
+html[data-theme="dark"] .riegos-project-copy svg.rd-arrow {
+  color: var(--arrow-highlight, #ff895c);
 }
 html[data-theme="dark"] .riegos-project-copy .rd-action {
   --arrow-color: #ffad89;

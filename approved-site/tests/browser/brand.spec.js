@@ -50,17 +50,16 @@ for (const javaScriptEnabled of [true, false]) {
   );
 }
 
-test("o menu compacto conecta o portfólio às soluções e aos fluxos", async ({
+test("a navegação visível conecta o portfólio às soluções e aos fluxos", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const menu = page.getByRole("button", { name: "Abrir menu" });
-  await menu.click();
-  await page.keyboard.press("Escape");
-  await expect(menu).toBeFocused();
-  await menu.click();
+  const links = page.locator("#rd-links a");
+  await expect(links).toHaveText(["Sobre", "Soluções", "Automação", "Conecta Seguro", "Projetos"]);
+  for (const link of await links.all()) await expect(link).toBeInViewport();
+  await expect(page.locator(".riegos-project-copy svg.rd-arrow")).toHaveCount(10);
   await page.locator('#rd-links a[href="/solucoes"]').click();
   await expect(page).toHaveURL(/\/solucoes$/);
   await page.getByText("Meu sistema ficou difícil de manter").click();

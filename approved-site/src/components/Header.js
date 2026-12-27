@@ -10,45 +10,11 @@ const pages = [
 ];
 
 function PageLinks() {
-  const [open, setOpen] = o.useState(false);
-  const trigger = o.useRef(null);
-  const container = o.useRef(null);
-  o.useEffect(() => {
-    if (!open) return;
-    function closeOutside(event) {
-      if (!container.current?.contains(event.target)) setOpen(false);
-    }
-    function onKey(event) {
-      if (event.key === "Escape") {
-        setOpen(false);
-        trigger.current?.focus();
-      }
-    }
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("focusin", closeOutside);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", closeOutside);
-      document.removeEventListener("focusin", closeOutside);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-  return $.jsxs("div", {
-    className: "rd-pages", ref: container,
-    children: [
-      $.jsx("button", {
-        type: "button", ref: trigger, "aria-controls": "rd-links",
-        "aria-label": open ? "Fechar menu" : "Abrir menu",
-        "aria-expanded": open, onClick: () => setOpen(!open),
-        children: $.jsx("span", {"aria-hidden": true, children: open ? "×" : "☰"}),
-      }),
-      $.jsx("div", {
-        id: "rd-links", className: open ? "is-open" : "",
-        children: pages.map(([href, label]) => $.jsx("a", {
-          href, children: label, onClick: () => setOpen(false),
-        }, href)),
-      }),
-    ],
+  return $.jsx("div", {
+    id: "rd-links",
+    children: pages.map(([href, label]) =>
+      $.jsx("a", { href, children: label }, href),
+    ),
   });
 }
 
@@ -97,7 +63,7 @@ function nl() {
           }),
           ] }),
           (0, $.jsxs)(`div`, {
-            className: `flex items-center gap-1 sm:gap-2`,
+            className: `rd-header-actions flex items-center gap-1 sm:gap-2`,
             children: [
               $.jsx(PageLinks, {}),
               (0, $.jsxs)(`a`, {

@@ -1,3 +1,11 @@
+export function projectArrow(h) {
+  return h("svg", {
+    className: "rd-arrow", width: 14, height: 14, viewBox: "0 0 16 16",
+    fill: "none", stroke: "currentColor", strokeWidth: 2,
+    strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true,
+  }, h("path", { d: "M3 13 13 3M3 3h10v10" }));
+}
+
 export const projects = [
   {
     id: "3d-printers",
@@ -352,7 +360,7 @@ export function createRiegosProjects(React, useProjectsJourney) {
                     "aria-label": "Ver demonstração de " + project.name,
                   },
                   "Ver demonstração",
-                  h("span", { className: "rd-arrow", "aria-hidden": "true" }),
+                  projectArrow(h),
                 ),
                 project.site &&
                   h(
@@ -365,7 +373,7 @@ export function createRiegosProjects(React, useProjectsJourney) {
                       title: "Abrir o site de " + project.name + " em nova aba",
                     },
                     "Abra o site!",
-                    h("span", { className: "rd-arrow", "aria-hidden": "true" }),
+                    projectArrow(h),
                   ),
               ),
             ),

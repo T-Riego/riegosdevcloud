@@ -1,4 +1,4 @@
-import { createProjectDemo } from "./Projects.js";
+import { createProjectDemo, projectArrow } from "./Projects.js";
 
 const showcase = {
   id: "divulgacao-acessorios",
@@ -104,7 +104,7 @@ export function createRiegosGrowth(React, useGrowthReveal) {
                   onClick: () => setOpened(true),
                 },
                 "Ver demonstração",
-                h("span", { className: "rd-arrow", "aria-hidden": "true" }),
+                projectArrow(h),
               ),
             ),
           ),
