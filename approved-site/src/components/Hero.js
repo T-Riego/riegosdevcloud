@@ -18,19 +18,19 @@ function al() {
               (0, $.jsx)(`p`, {
                 "data-hero": !0,
                 className: `eyebrow mb-5 text-mute sm:mb-7`,
-                children: `Automações Riegos Dev`,
+                children: `Riegos Dev · Sites, sistemas e IA`,
               }),
               (0, $.jsxs)(`h1`, {
                 id: `hero-title`,
                 "data-hero-title": !0,
                 className: `display text-[clamp(46px,7.4vw,124px)] text-ink`,
                 children: [
-                  `Automatize seu`,
+                  `Software e`,
                   ` `,
                   (0, $.jsxs)(`span`, {
                     className: `whitespace-nowrap`,
                     children: [
-                      `atendimento`,
+                      `automação`,
                       (0, $.jsx)(`span`, {
                         className: `dot`,
                         "aria-hidden": `true`,
@@ -43,12 +43,25 @@ function al() {
                 "data-hero": !0,
                 className: `riegos-hero-description mt-6 max-w-[520px] text-[17px] leading-[1.5] text-mute sm:mt-8 sm:text-[20px]`,
                 children: [
-                  `Com o `,
-                  (0, $.jsx)(`strong`, {
-                    className: `font-semibold text-ink`,
-                    children: `Conecta Seguro`,
+                  `A `,
+                  (0, $.jsx)(`a`, {
+                    href: `/sobre`,
+                    className: `riegos-about-link font-semibold text-ink`,
+                    children: `Riegos Dev`,
                   }),
-                  `, sua equipe atende pelo WhatsApp e acompanha cada conversa no CRM, do primeiro contato ao próximo passo.`,
+                  ` une engenharia de software e posicionamento digital. Criamos `,
+                  (0, $.jsx)(`a`, {
+                    href: `/solucoes`,
+                    className: `riegos-about-link`,
+                    children: `sites e sistemas sob medida`,
+                  }),
+                  `, `,
+                  (0, $.jsx)(`a`, {
+                    href: `/automacao`,
+                    className: `riegos-about-link`,
+                    children: `automatizamos processos`,
+                  }),
+                  ` e integramos IA ao atendimento.`,
                 ],
               }),
               (0, $.jsxs)(`div`, {
@@ -56,7 +69,7 @@ function al() {
                 className: `riegos-hero-actions mt-8 flex flex-wrap items-center gap-2.5 sm:mt-10 sm:gap-3`,
                 children: [
                   (0, $.jsx)(rl, {
-                    href: `https://wa.me/5531988969661?text=Ol%C3%A1%21%20Quero%20saber%20como%20o%20Conecta%20Seguro%20pode%20ajudar%20no%20atendimento%20da%20minha%20equipe.`,
+                    href: `https://wa.me/5531988969661?text=Ol%C3%A1%21%20Quero%20conversar%20sobre%20um%20projeto%20com%20a%20Riegos%20Dev.`,
                     size: `lg`,
                     className: `max-sm:h-12 max-sm:px-5 max-sm:text-[15px]`,
                     children: `Conversar no WhatsApp`,

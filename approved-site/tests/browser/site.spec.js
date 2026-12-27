@@ -44,9 +44,9 @@ test("preserva a abertura e a cena 3D com a galeria ampliada e sem dependências
     );
   expect(sections.slice(0, 2)).toEqual([
     ["topo", 0, 881],
-    ["onde", 881, 2016],
+    ["onde", 881, 2073],
   ]);
-  expect(sections[2].slice(0, 2)).toEqual(["projetos", 2897]);
+  expect(sections[2].slice(0, 2)).toEqual(["projetos", 2954]);
   expect(sections[2][2]).toBeGreaterThan(1218);
   expect(sections.map((section) => section[0])).toEqual([
     "topo",
@@ -135,6 +135,7 @@ test("todos os projetos reproduzem vídeo e oferecem prévias roláveis locais",
     await opener.click();
     const dialog = page.getByRole("dialog", { name, exact: true });
     await expect(dialog).toBeVisible();
+    await expect(dialog.locator(".rd-project-context strong")).toContainText("?");
     await expect
       .poll(() => dialog.locator("video").evaluate((video) => video.readyState))
       .toBeGreaterThanOrEqual(2);

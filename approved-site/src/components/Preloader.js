@@ -1,7 +1,7 @@
 import { React as o, jsx as $ } from "../runtime/react.js";
-import { Lc, Wc, Jc, K, Q, jc, Rc } from "../animations/runtime.js";
+import { Lc, Wc, K, Q, jc, Rc } from "../animations/runtime.js";
 import { brandLogo } from "../theme.js";
-function Ll({ waitForCutu: e }) {
+function Ll() {
   let t = (0, o.useRef)(null),
     [n, i] = (0, o.useState)(!1);
   return (
@@ -9,17 +9,10 @@ function Ll({ waitForCutu: e }) {
       let n = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches,
         r = document.querySelector(`[data-hero-title]`),
         a = document.querySelectorAll(`[data-hero]`),
-        o = new Promise((t) => {
-          if (!e) return t();
-          Jc(() => t());
-        }),
-        s = Promise.race([
-          Promise.all([
-            document.fonts.ready,
-            o,
-            new Promise((e) => setTimeout(e, n ? 0 : 700)),
-          ]),
-          new Promise((e) => setTimeout(e, 3500)),
+        // The static pose holds the space while WebGL starts independently.
+        s = n ? Promise.resolve() : Promise.race([
+          document.fonts.ready,
+          new Promise((resolve) => setTimeout(resolve, 350)),
         ]);
       if (n) {
         s.then(() => {
@@ -42,14 +35,14 @@ function Ll({ waitForCutu: e }) {
             .to(`[data-pre-mark]`, {
               y: -24,
               opacity: 0,
-              duration: 0.45,
+              duration: 0.23,
               ease: `power2.in`,
             })
             .to(
               t.current,
               {
                 clipPath: `inset(0 0 100% 0)`,
-                duration: 0.9,
+                duration: 0.64,
                 ease: `expo.inOut`,
               },
               `-=0.1`,
@@ -69,7 +62,7 @@ function Ll({ waitForCutu: e }) {
                   c.lines,
                   {
                     yPercent: 110,
-                    duration: 1.1,
+                    duration: 0.82,
                     ease: `expo.out`,
                     stagger: 0.09,
                   },
@@ -80,11 +73,11 @@ function Ll({ waitForCutu: e }) {
               {
                 opacity: 1,
                 y: 0,
-                duration: 0.9,
+                duration: 0.64,
                 ease: `power3.out`,
                 stagger: 0.07,
               },
-              `-=0.9`,
+              `-=0.68`,
             ));
         }),
         () => c?.revert()

@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
 import { expect, test } from "vitest";
+import { projects } from "../src/components/Projects.js";
 
 const routes = ["/", "/privacidade", "/termos", "/exclusao-de-dados"];
 const authors = ["Tiago Riêgo", "Daniel Riêgo"];
@@ -13,7 +14,7 @@ function documentFor(route) {
   );
 }
 
-test.each(routes)(
+test.each([...routes, "/sobre", "/solucoes", "/automacao", "/calculadora-rampa"])(
   "%s oferece SEO completo no HTML, antes de executar JavaScript",
   (route) => {
     const doc = documentFor(route);
@@ -47,7 +48,8 @@ test.each(routes)(
       doc.querySelector('script[type="application/ld+json"]')?.textContent ||
         "{}",
     );
-    const page = schema["@graph"]?.find((item) => item["@type"] === "WebPage");
+    const type = route === "/sobre" ? "AboutPage" : "WebPage";
+    const page = schema["@graph"]?.find((item) => item["@type"] === type);
     expect(page?.name).toBe(doc.title);
     expect(page?.url).toBe(canonical);
     expect(page?.description).toBe(meta("description"));
@@ -79,3 +81,81 @@ test.each(routes.slice(1))(
       expect(doc.querySelector(`a[href="${destination}"]`)).not.toBeNull();
   },
 );
+
+test("a marca, o produto e o contato podem ser identificados sem scripts", () => {
+  const home = documentFor("/");
+  const about = documentFor("/sobre");
+  expect(home.querySelector('main a[href="/sobre"]')).toBeTruthy();
+  expect(home.querySelector('link[rel="preload"][href*=".glb"]')).toBeNull();
+  expect(home.querySelector('link[rel="modulepreload"][href="/runtime/motion.js"]')).toBeTruthy();
+  expect(about.querySelector('a[href="/#conecta-seguro"]')).toBeTruthy();
+  expect(readFileSync("public/sitemap.xml", "utf8")).toContain(
+    "<loc>https://riegosdev.cloud/sobre</loc>",
+  );
+  for (const doc of [home, about]) {
+    expect(doc.querySelectorAll("h1")).toHaveLength(1);
+    const main = doc.querySelector("main").textContent;
+    for (const term of [
+      ...authors,
+      "Riegos Dev",
+      "Conecta Seguro",
+      "software",
+    ]) {
+      expect(main.toLowerCase()).toContain(term.toLowerCase());
+    }
+    const graph = JSON.parse(
+      doc.querySelector('script[type="application/ld+json"]').textContent,
+    )["@graph"];
+    const org = graph.find((node) => node["@type"] === "Organization");
+    expect(org.sameAs).toContain("https://www.instagram.com/riegosdev/");
+    const page = graph.find(
+      (node) => node["@type"] === (doc === home ? "WebPage" : "AboutPage"),
+    );
+    expect(page.about["@id"]).toBe(org["@id"]);
+    expect(page.name).toBe(doc.title);
+    expect(page.url).toBe(doc.querySelector('link[rel="canonical"]').href);
+    expect(page.description).toBe(
+      doc.querySelector('meta[name="description"]').content,
+    );
+  }
+});
+
+test("os exemplos de automação levam ao produto e à demonstração", () => {
+  const doc = documentFor("/automacao");
+  const flow = doc.querySelector("#exemplos details[open]");
+  expect(flow.textContent).toContain("Conecta Seguro");
+  expect(flow.querySelector('a[href="/#conecta-seguro"]')).toBeTruthy();
+  expect(documentFor("/solucoes").querySelector('a[href="/automacao#exemplos"]')).toBeTruthy();
+  expect(documentFor("/sobre").querySelector("#site-oficial").textContent).toContain("riegos.dev");
+});
+
+test("os perfis de autoria apontam para a mesma equipe no Sobre", () => {
+  const about = documentFor("/sobre");
+  for (const route of ["/", "/sobre", "/solucoes", "/automacao", "/calculadora-rampa"]) {
+    const doc = documentFor(route);
+    const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)["@graph"];
+    const page = graph.find((node) => ["AboutPage", "WebPage"].includes(node["@type"]));
+    expect(page.author).toHaveLength(2);
+    for (const person of page.author) {
+      const url = new URL(person["@id"]);
+      expect(url.origin + url.pathname).toBe("https://riegosdev.cloud/sobre");
+      expect(about.querySelector(url.hash)?.textContent).toBe(person.name);
+    }
+  }
+});
+
+test("a galeria mantém os mesmos exemplos no HTML e nas demonstrações", () => {
+  const home = documentFor("/");
+  const gallery = home.querySelector("#projetos");
+  expect(gallery.querySelectorAll("h3")).toHaveLength(projects.length);
+  for (const project of projects) {
+    for (const text of [project.name, project.question, project.approach])
+      expect(gallery.textContent).toContain(text);
+  }
+  for (const route of ["/sobre", "/automacao", "/solucoes", "/calculadora-rampa"]) {
+    const nav = documentFor(route).querySelector(".inner-nav");
+    expect(nav.querySelector('a[href="/calculadora-rampa"]')).toBeNull();
+    expect(nav.querySelector('a[href="/#projetos"]')).toBeTruthy();
+  }
+  expect(documentFor("/solucoes").querySelector('#ferramentas a[href="/calculadora-rampa"]')).toBeTruthy();
+});

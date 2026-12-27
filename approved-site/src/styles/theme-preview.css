@@ -107,3 +107,10 @@ html[data-theme="dark"] :is(.flat-cutu, .island-eyes) > i {
 html[data-theme="dark"] ::selection {
   color: #1c1c19;
 }
+
+html[data-theme="dark"] .rd-product-contact {
+  color: #ff9a70;
+}
+html[data-theme="dark"] .rd-project-context p + p {
+  color: var(--color-mute);
+}

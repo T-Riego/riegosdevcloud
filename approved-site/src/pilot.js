@@ -12,7 +12,7 @@ function choice() {
   }
 }
 function path() {
-  const allowed = ["/", "/privacidade", "/termos", "/exclusao-de-dados"];
+  const allowed = ["/", "/sobre", "/solucoes", "/automacao", "/calculadora-rampa", "/privacidade", "/termos", "/exclusao-de-dados"];
   return (
     location.origin +
     (allowed.includes(location.pathname) ? location.pathname : "/")

@@ -766,8 +766,6 @@ html:has(.riegos-project-modal[open]) .riegos-cursor {
   content: "";
   width: 0.45rem;
   height: 0.45rem;
-  border-radius: 50%;
-  background: #ff633d;
 }
 .riegos-project-live:hover {
   background: #262932;

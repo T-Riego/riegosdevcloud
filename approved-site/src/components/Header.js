@@ -1,6 +1,27 @@
+import { installMenu } from "../mobile-menu.js";
 import { React as o, jsx as $ } from "../runtime/react.js";
 import { classNames as tl } from "../utils/classNames.js";
 import { brandLogo } from "../theme.js";
+const pages = [
+  ["/sobre", "Sobre"],
+  ["/solucoes", "Soluções"],
+  ["/automacao", "Automação"],
+  ["#onde", "Conecta Seguro"],
+  ["#projetos", "Projetos"],
+];
+
+function PageLinks() {
+  const links = o.useRef(null);
+  o.useLayoutEffect(() => installMenu(links.current), []);
+  return $.jsx("div", {
+    ref: links,
+    id: "rd-links",
+    children: pages.map(([href, label]) =>
+      $.jsx("a", { href, children: label }, href),
+    ),
+  });
+}
+
 function nl() {
   let [e, t] = (0, o.useState)(!1);
   return (
@@ -46,26 +67,17 @@ function nl() {
           }),
           ] }),
           (0, $.jsxs)(`div`, {
-            className: `flex items-center gap-1 sm:gap-2`,
+            className: `rd-header-actions flex items-center gap-1 sm:gap-2`,
             children: [
-              (0, $.jsx)(`a`, {
-                href: `#onde`,
-                className: `hidden rounded-full px-4 py-2 text-[15px] text-ink/70 transition-colors hover:text-ink md:inline-block`,
-                children: `Conecta Seguro`,
-              }),
-              (0, $.jsx)(`a`, {
-                href: `#projetos`,
-                className: `hidden rounded-full px-4 py-2 text-[15px] text-ink/70 transition-colors hover:text-ink md:inline-block`,
-                children: `Projetos`,
-              }),
+              $.jsx(PageLinks, {}),
               (0, $.jsxs)(`a`, {
-                href: `https://wa.me/5531988969661?text=Ol%C3%A1%21%20Quero%20saber%20como%20o%20Conecta%20Seguro%20pode%20ajudar%20no%20atendimento%20da%20minha%20equipe.`,
+                href: `https://wa.me/5531988969661?text=Ol%C3%A1%21%20Quero%20conversar%20sobre%20um%20projeto%20com%20a%20Riegos%20Dev.`,
                 "aria-label": `Falar no WhatsApp`,
-                className: `ml-1 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-[14px] font-medium text-ivory transition-colors hover:bg-[#262932] sm:h-11 sm:px-5 sm:text-[15px]`,
+                className: `rd-action ml-1 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-[14px] font-medium text-ivory transition-colors hover:bg-[#262932] sm:h-11 sm:px-5 sm:text-[15px]`,
                 children: [
                   (0, $.jsx)(`span`, {
                     "aria-hidden": `true`,
-                    className: `size-2 rounded-full bg-ember`,
+                    className: `rd-arrow size-2`,
                   }),
                   (0, $.jsxs)(`span`, { children: [(0, $.jsx)(`span`, { className: `riegos-header-whatsapp-verb`, children: `Falar no ` }), `WhatsApp`] }),
                 ],
