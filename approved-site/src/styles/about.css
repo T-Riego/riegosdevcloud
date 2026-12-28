@@ -161,6 +161,15 @@
   display: inline-block;
   margin-top: 12px;
 }
+.about .team-whatsapp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.about .team-whatsapp .pill {
+  flex: 1 1 220px;
+  padding-inline: 14px;
+}
 .about #contato {
   border: 0;
 }
