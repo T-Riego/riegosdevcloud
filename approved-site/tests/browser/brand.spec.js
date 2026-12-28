@@ -32,12 +32,13 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(
         page.locator('a[href="mailto:contato@riegosdev.cloud"]'),
       ).toBeVisible();
-      const destination = new URL(
-        await page.locator('a[href^="https://wa.me/"]').getAttribute("href"),
-      );
-      expect(destination.searchParams.get("text")).toContain(
-        "um projeto com a Riegos Dev",
-      );
+      for (const [name, number] of [["Tiago", "5531988969661"], ["Daniel", "5531993789275"]]) {
+        const link = page.getByRole("link", { name: "WhatsApp do " + name });
+        await expect(link).toBeVisible();
+        const destination = new URL(await link.getAttribute("href"));
+        expect(destination.origin + destination.pathname).toBe("https://wa.me/" + number);
+        expect(destination.searchParams.get("text")).toContain("um projeto com a Riegos Dev");
+      }
       await page.locator('a[href="/#conecta-seguro"]').click();
       if (javaScriptEnabled)
         await expect(page.locator("#onde-title")).toBeVisible();
