@@ -102,3 +102,13 @@
   }
   .rd-footer-brand .riegos-footer-logo { height: 19px; }
 }
+
+.rd-footer nav.rd-footer-contact {
+  grid-column: 1 / -1;
+  flex-flow: row wrap;
+  gap: 0 24px;
+  padding-top: 8px;
+  border-top: 1px solid #8884;
+}
+.rd-footer-contact a, .contact-channel { display: inline-flex; align-items: center; gap: 8px; }
+.rd-footer-contact svg, .contact-channel svg { flex: none; }

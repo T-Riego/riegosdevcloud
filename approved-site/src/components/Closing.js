@@ -105,6 +105,41 @@ export function createRiegosClosing(
               }),
             ],
           }),
+          jsxs("nav", {
+            "aria-label": "Contato",
+            className: "rd-footer-contact",
+            children: [
+              jsxs("a", {
+                href: "mailto:contato@riegosdev.cloud",
+                children: [
+                  jsxs("svg", {
+                    "aria-hidden": true, width: 20, height: 20, viewBox: "0 0 24 24",
+                    fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinejoin: "round",
+                    children: [
+                      jsx("rect", { x: 2, y: 4, width: 20, height: 16, rx: 3 }),
+                      jsx("path", { d: "m3 6 9 7 9-7" }),
+                    ],
+                  }),
+                  "contato@riegosdev.cloud",
+                ],
+              }),
+              jsxs("a", {
+                href: "https://www.instagram.com/riegosdev/",
+                children: [
+                  jsxs("svg", {
+                    "aria-hidden": true, width: 20, height: 20, viewBox: "0 0 24 24",
+                    fill: "none", stroke: "currentColor", strokeWidth: 1.8,
+                    children: [
+                      jsx("rect", { x: 2.5, y: 2.5, width: 19, height: 19, rx: 5.5 }),
+                      jsx("circle", { cx: 12, cy: 12, r: 4.5 }),
+                      jsx("circle", { cx: 17.8, cy: 6.4, r: 1.2, fill: "currentColor", stroke: "none" }),
+                    ],
+                  }),
+                  "Instagram",
+                ],
+              }),
+            ],
+          }),
         ],
       }),
     });
