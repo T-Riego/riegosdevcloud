@@ -127,7 +127,7 @@ footer nav {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  aside {
+  main aside {
     display: none;
   }
   main > section {
