@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -63,7 +63,7 @@
       href="/fonts/Outfit-Variable.woff2"
       as="font"
       type="font/woff2"
-      crossorigin
+      crossorigin=""
     />
     <script type="application/ld+json">
       {
@@ -98,7 +98,7 @@
             "isPartOf": { "@id": "https://riegosdev.cloud/#website" },
             "about": { "@id": "https://riegosdev.cloud/#organization" },
             "inLanguage": "pt-BR",
-            "dateModified": "2026-05-08"
+            "dateModified": "2026-12-28"
           }
         ]
       }
@@ -120,22 +120,20 @@
         >
           <div class="max-w-3xl">
             <p class="text-label-sm uppercase text-primary">
-              Termos de Servico
+              Termos de Serviço
             </p>
             <h1 class="mt-5 text-h1 text-on-background">
-              Termos de Servico da Riegos Dev
+              Termos de Serviço da Riegos Dev
             </h1>
             <p class="mt-6 text-body-lg text-on-surface-variant">
-              Estes termos definem as condicoes de uso dos servicos, automacoes,
-              integracoes, atendimento com IA, CRM, campanhas e solucoes
-              digitais fornecidas pela Riegos Dev.
+              Estes termos explicam como usar o site e a calculadora, como
+              contratar um projeto e o que combinar antes de iniciar o trabalho.
             </p>
             <p class="mt-6 text-sm font-semibold text-secondary">
-              Ultima atualizacao:
-              <!-- -->8 de maio de 2026
+              Atualizado em 28 de dezembro de 2026
             </p>
           </div>
-          <nav aria-label="Paginas legais" class="site-card p-4">
+          <nav aria-label="Páginas legais" class="site-card p-4">
             <p class="px-3 text-label-sm uppercase text-primary">Documentos</p>
             <div class="mt-3 grid gap-2">
               <a
@@ -145,11 +143,12 @@
               ><a
                 class="rounded-md px-3 py-3 text-sm font-semibold text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
                 href="/termos"
+                aria-current="page"
                 >Termos</a
               ><a
                 class="rounded-md px-3 py-3 text-sm font-semibold text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
                 href="/exclusao-de-dados"
-                >Exclusao de dados</a
+                >Exclusão de dados</a
               >
             </div>
           </nav>
@@ -166,35 +165,35 @@
                 <a
                   href="#aceite"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >1. Aceite dos termos</a
+                  >1. Quem presta os serviços</a
                 ><a
                   href="#servicos"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >2. Servicos prestados</a
+                  >2. Do orçamento à entrega</a
                 ><a
                   href="#responsabilidades-cliente"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >3. Responsabilidades do cliente</a
+                  >3. Participação do cliente</a
                 ><a
                   href="#meta-whatsapp"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >4. Uso de plataformas da Meta e terceiros</a
+                  >4. Integrações e atendimento com IA</a
                 ><a
                   href="#uso-aceitavel"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >5. Uso aceitavel</a
+                  >5. Uso permitido</a
                 ><a
                   href="#pagamentos"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >6. Pagamentos, cobrancas e boletos</a
+                  >6. Alterações no projeto</a
                 ><a
                   href="#privacidade"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >7. Privacidade e protecao de dados</a
+                  >7. Dados pessoais</a
                 ><a
                   href="#propriedade-intelectual"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >8. Propriedade intelectual</a
+                  >8. Propriedade intelectual e calculadora</a
                 ><a
                   href="#confidencialidade"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
@@ -202,15 +201,15 @@
                 ><a
                   href="#suspensao"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >10. Suspensao e encerramento</a
+                  >10. Cancelamento, suspensão e encerramento</a
                 ><a
                   href="#garantias"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >11. Disponibilidade e limitacao de responsabilidade</a
+                  >11. Suporte e disponibilidade</a
                 ><a
                   href="#contato"
                   class="rounded-md px-3 py-3 text-sm font-medium text-secondary transition-colors hover:bg-surface-container-low hover:text-primary"
-                  >12. Contato</a
+                  >12. Contato e alterações</a
                 >
               </nav>
             </div>
@@ -218,172 +217,164 @@
           <article class="site-card min-w-0 p-5 md:p-10">
             <div class="space-y-12">
               <section id="aceite">
-                <h2 class="text-h3">1. Aceite dos termos</h2>
+                <h2 class="text-h3">1. Quem presta os serviços</h2>
                 <div
                   class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
                 >
                   <p>
-                    Ao contratar, acessar ou usar os servicos da Riegos Dev,
-                    voce declara que leu, entendeu e concorda com estes Termos
-                    de Servico e com a nossa Politica de Privacidade. Se voce
-                    usa os servicos em nome de uma empresa, declara possuir
-                    autorizacao para vincular essa empresa a estes termos.
+                    Riegos Dev é a marca usada por Tiago Riêgo e Daniel Riêgo
+                    para apresentar e desenvolver projetos de tecnologia.
+                  </p>
+                  <p>
+                    Você pode escolher com quem conversar na
+                    <a href="/sobre#contato">página de contato</a>. Cada
+                    profissional atende pelo seu WhatsApp. Tiago e Daniel
+                    administram os projetos em conjunto.
                   </p>
                 </div>
               </section>
               <section id="servicos">
-                <h2 class="text-h3">2. Servicos prestados</h2>
+                <h2 class="text-h3">2. Do orçamento à entrega</h2>
                 <div
                   class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
                 >
                   <p>
-                    A Riegos Dev desenvolve e configura solucoes digitais,
-                    incluindo automacoes, atendimento com IA, integracoes com
-                    WhatsApp Business, Facebook, Instagram e outras plataformas,
-                    CRM, gestao de campanhas, paginas, fluxos operacionais,
-                    suporte tecnico e melhorias sob demanda.
+                    Desenvolvemos sites, sistemas sob medida, CRM, automações,
+                    integrações por API e soluções de atendimento com
+                    inteligência artificial. Campanhas, suporte, manutenção e
+                    serviços adicionais dependem do escopo contratado.
                   </p>
                   <p>
-                    O escopo, prazos, valores, entregaveis, limites de uso e
-                    responsabilidades especificas podem ser definidos em
-                    proposta comercial, contrato, ordem de servico, conversa
-                    formal ou painel operacional aceito pelas partes.
+                    Pedir um orçamento ou participar de uma conversa inicial não
+                    obriga você a contratar. As demonstrações ilustram
+                    possibilidades. A proposta ou o contrato aceito pelas partes
+                    define as entregas, os prazos, os critérios de aprovação, o
+                    suporte e os custos.
                   </p>
                 </div>
               </section>
               <section id="responsabilidades-cliente">
-                <h2 class="text-h3">3. Responsabilidades do cliente</h2>
+                <h2 class="text-h3">3. Participação do cliente</h2>
                 <div
                   class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
                 >
-                  <p>O cliente e responsavel por:</p>
-                  <ul>
-                    <li>
-                      Fornecer informacoes verdadeiras, completas e atualizadas
-                      para configuracao dos servicos.
-                    </li>
-                    <li>
-                      Garantir que possui direitos, permissoes e bases legais
-                      para tratar dados de seus contatos, leads, clientes e
-                      usuarios finais.
-                    </li>
-                    <li>
-                      Manter contas, credenciais, administradores, permissao de
-                      pagamento, Business Manager e ativos da Meta em
-                      conformidade com as regras das plataformas.
-                    </li>
-                    <li>
-                      Aprovar conteudos, mensagens, campanhas, modelos,
-                      politicas comerciais e ofertas antes da publicacao ou
-                      disparo, quando aplicavel.
-                    </li>
-                    <li>
-                      Usar os servicos de forma legal, etica e compativel com a
-                      LGPD, regras da Meta, WhatsApp Business Platform,
-                      Facebook, Instagram e demais plataformas integradas.
-                    </li>
-                  </ul>
+                  <p>
+                    O cliente fornece as informações necessárias, indica quem
+                    pode aprovar as entregas e confirma que tem autorização para
+                    usar os conteúdos, as contas e os dados disponibilizados.
+                    Quando o projeto envolver contatos de terceiros, cabe ao
+                    cliente informar a finalidade do uso e identificar a base
+                    legal aplicável às operações que decidir realizar.
+                  </p>
+                  <p>
+                    O cliente deve revisar as informações comerciais e as regras
+                    de atendimento antes de autorizar publicações, campanhas ou
+                    envios automáticos. Se um acesso ou uma aprovação atrasar,
+                    as partes devem avaliar o impacto no cronograma.
+                  </p>
                 </div>
               </section>
               <section id="meta-whatsapp">
+                <h2 class="text-h3">4. Integrações e atendimento com IA</h2>
+                <div
+                  class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
+                >
+                  <p>
+                    WhatsApp Business, Instagram, Facebook e outras plataformas
+                    da Meta, além de serviços de hospedagem, pagamento e
+                    inteligência artificial, podem alterar preços, permissões e
+                    limites. A aprovação de contas, modelos de mensagem e
+                    integrações depende do fornecedor. Se uma mudança afetar o
+                    projeto, avaliaremos com o cliente as alternativas e os
+                    custos envolvidos.
+                  </p>
+                  <p>
+                    Respostas geradas por IA podem conter erros. Antes da
+                    ativação, definiremos com o cliente quais informações a
+                    automação poderá utilizar, quando uma resposta deverá ser
+                    conferida por uma pessoa e como tratar exceções.
+                  </p>
+                </div>
+              </section>
+              <section id="uso-aceitavel">
+                <h2 class="text-h3">5. Uso permitido</h2>
+                <div
+                  class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
+                >
+                  <p>
+                    Não use as soluções para enviar spam, enganar pessoas,
+                    praticar discriminação ou fraude, acessar contas sem
+                    autorização, contornar controles de segurança ou coletar
+                    dados de forma indevida. Respeite as regras das plataformas
+                    e os direitos das pessoas envolvidas.
+                  </p>
+                  <p>
+                    Não envie senhas ou códigos de verificação pelo atendimento
+                    comercial. Quando necessário, combine com a equipe uma forma
+                    de conceder apenas as permissões exigidas pelo projeto.
+                  </p>
+                </div>
+              </section>
+              <section id="pagamentos">
+                <h2 class="text-h3">6. Alterações no projeto</h2>
+                <div
+                  class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
+                >
+                  <p>
+                    Se uma mudança afetar o preço ou o prazo, combinaremos o
+                    ajuste antes de executar o trabalho adicional.
+                  </p>
+                </div>
+              </section>
+              <section id="privacidade">
+                <h2 class="text-h3">7. Dados pessoais</h2>
+                <div
+                  class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
+                >
+                  <p>
+                    A <a href="/privacidade">Política de Privacidade</a> explica
+                    o uso de dados no site, no atendimento e nos projetos. As
+                    responsabilidades pelo tratamento de dados pessoais dependem
+                    das decisões tomadas em cada atividade e das obrigações
+                    previstas na Lei Geral de Proteção de Dados Pessoais (LGPD).
+                  </p>
+                  <p>
+                    Ao solicitar um orçamento, prefira exemplos fictícios. Se o
+                    serviço exigir dados reais, as partes devem definir a
+                    finalidade, os acessos e os cuidados necessários antes do
+                    compartilhamento.
+                  </p>
+                </div>
+              </section>
+              <section id="propriedade-intelectual">
                 <h2 class="text-h3">
-                  4. Uso de plataformas da Meta e terceiros
+                  8. Propriedade intelectual e calculadora
                 </h2>
                 <div
                   class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
                 >
                   <p>
-                    Alguns recursos dependem de servicos de terceiros, como
-                    Meta, WhatsApp Business Platform, Facebook, Instagram,
-                    provedores de hospedagem, bancos de dados, gateways de
-                    pagamento, ferramentas de mensageria, automacao e analytics.
-                    O cliente entende que essas plataformas podem alterar APIs,
-                    politicas, precos, limites, disponibilidade, permissoes ou
-                    processos de revisao.
+                    Os materiais do cliente permanecem sob a titularidade dele
+                    ou de seus respectivos titulares. A proposta ou o contrato
+                    define as licenças e eventuais cessões sobre código,
+                    interfaces, documentação e outros materiais entregues,
+                    respeitados os direitos legais e as licenças de terceiros.
                   </p>
                   <p>
-                    A Riegos Dev nao controla decisoes de aprovacao, bloqueio,
-                    suspensao, revisao, limite de mensagens, qualidade de conta,
-                    verificacao comercial ou alteracoes feitas pela Meta ou por
-                    terceiros. Faremos esforcos razoaveis para orientar e
-                    adaptar as configuracoes quando necessario.
+                    A <a href="/calculadora-rampa">calculadora de rampas</a> é
+                    gratuita para uso pessoal e profissional. Você pode usar os
+                    resultados em trabalhos remunerados. É proibido revender a
+                    ferramenta, inclusive com outro nome. O uso pelo site não
+                    concede, por si só, licença para redistribuir o código.
+                    Eventuais licenças concedidas separadamente devem ser
+                    respeitadas.
                   </p>
-                </div>
-              </section>
-              <section id="uso-aceitavel">
-                <h2 class="text-h3">5. Uso aceitavel</h2>
-                <div
-                  class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
-                >
-                  <p>O cliente nao deve usar os servicos para:</p>
-                  <ul>
-                    <li>
-                      Enviar spam, mensagens enganosas, conteudo ilegal,
-                      abusivo, discriminatorio, fraudulento ou que viole
-                      direitos de terceiros.
-                    </li>
-                    <li>
-                      Coletar, importar ou usar dados pessoais sem base legal,
-                      transparencia ou autorizacao necessaria.
-                    </li>
-                    <li>
-                      Tentar burlar limites, mecanismos de seguranca, politicas
-                      da Meta, regras do WhatsApp ou sistemas de terceiros.
-                    </li>
-                    <li>
-                      Compartilhar credenciais de forma insegura ou conceder
-                      acesso a pessoas nao autorizadas.
-                    </li>
-                    <li>
-                      Revender, copiar ou explorar componentes da Riegos Dev
-                      fora do escopo contratado sem autorizacao expressa.
-                    </li>
-                  </ul>
-                </div>
-              </section>
-              <section id="pagamentos">
-                <h2 class="text-h3">6. Pagamentos, cobrancas e boletos</h2>
-                <div
-                  class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
-                >
                   <p>
-                    Valores, periodicidade, reajustes, condicoes de pagamento e
-                    eventuais taxas serao definidos na proposta ou contrato
-                    aplicavel. A Riegos Dev podera usar dados de contato,
-                    cadastro e faturamento para enviar cobrancas, faturas, notas
-                    fiscais, lembretes administrativos e boletos quando for
-                    necessario para a execucao dos servicos contratados.
-                  </p>
-                </div>
-              </section>
-              <section id="privacidade">
-                <h2 class="text-h3">7. Privacidade e protecao de dados</h2>
-                <div
-                  class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
-                >
-                  <p>
-                    O tratamento de dados pessoais segue a nossa Politica de
-                    Privacidade. O cliente reconhece que, ao inserir dados de
-                    contatos, leads, consumidores ou usuarios finais nos
-                    sistemas configurados pela Riegos Dev, deve possuir base
-                    legal adequada e informar os titulares quando exigido pela
-                    legislacao.
-                  </p>
-                </div>
-              </section>
-              <section id="propriedade-intelectual">
-                <h2 class="text-h3">8. Propriedade intelectual</h2>
-                <div
-                  class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
-                >
-                  <p>
-                    Marcas, layouts, codigos, fluxos, documentacoes, templates,
-                    metodos, prompts, configuracoes e materiais criados pela
-                    Riegos Dev continuam protegidos por direitos de propriedade
-                    intelectual, salvo quando houver cessao expressa em
-                    contrato. Conteudos, marcas, bases de dados e materiais
-                    fornecidos pelo cliente permanecem de titularidade do
-                    cliente ou de seus respectivos proprietarios.
+                    A ferramenta calcula a relação entre o desnível, a projeção
+                    horizontal e a inclinação de um trecho. O resultado não é um
+                    laudo nem certifica a acessibilidade do projeto. Confira as
+                    medidas e procure um profissional habilitado para avaliar o
+                    projeto completo.
                   </p>
                 </div>
               </section>
@@ -393,63 +384,78 @@
                   class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
                 >
                   <p>
-                    As partes devem proteger informacoes confidenciais recebidas
-                    durante a prestacao dos servicos, incluindo credenciais,
-                    dados de clientes, estrategias comerciais, configuracoes
-                    tecnicas, documentos internos e informacoes nao publicas.
-                    Essa obrigacao permanece mesmo apos o termino da relacao
-                    comercial.
+                    As partes devem proteger as informações não públicas
+                    recebidas durante o trabalho, como dados de clientes,
+                    estratégias, documentos e configurações. O acesso deve se
+                    limitar a quem precisa dessas informações para a atividade
+                    acordada, ressalvadas as divulgações exigidas por lei. O
+                    dever de sigilo continua após o encerramento.
                   </p>
                 </div>
               </section>
               <section id="suspensao">
-                <h2 class="text-h3">10. Suspensao e encerramento</h2>
-                <div
-                  class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
-                >
-                  <p>
-                    A Riegos Dev podera suspender ou encerrar o acesso aos
-                    servicos em caso de inadimplencia, uso indevido, risco de
-                    seguranca, violacao destes termos, violacao de politicas de
-                    terceiros ou exigencia legal. O cliente pode solicitar
-                    encerramento conforme as condicoes comerciais aplicaveis e
-                    pode solicitar exclusao de dados conforme a Politica de
-                    Privacidade.
-                  </p>
-                </div>
-              </section>
-              <section id="garantias">
                 <h2 class="text-h3">
-                  11. Disponibilidade e limitacao de responsabilidade
+                  10. Cancelamento, suspensão e encerramento
                 </h2>
                 <div
                   class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
                 >
                   <p>
-                    Empregamos esforcos razoaveis para manter os servicos
-                    funcionais e seguros, mas nao garantimos operacao
-                    ininterrupta, ausencia total de falhas, resultados
-                    comerciais especificos, aprovacao por plataformas de
-                    terceiros ou disponibilidade permanente de APIs externas. Na
-                    extensao permitida por lei, a responsabilidade da Riegos Dev
-                    fica limitada aos danos diretos comprovados relacionados ao
-                    servico contratado.
+                    Para solicitar o cancelamento, procure o prestador
+                    identificado na proposta ou escreva para
+                    <a href="mailto:contato@riegosdev.cloud"
+                      >contato@riegosdev.cloud</a
+                    >. Informe o projeto e o serviço que pretende encerrar.
+                    Serão observados os direitos legais aplicáveis, inclusive o
+                    de arrependimento quando cabível, e as condições contratuais
+                    compatíveis com esses direitos.
+                  </p>
+                  <p>
+                    Fraude, risco de segurança, uso indevido, inadimplência ou
+                    exigência legal podem exigir a suspensão do serviço afetado.
+                    Sempre que possível, comunicaremos o motivo e as condições
+                    para regularização antes da suspensão.
+                  </p>
+                  <p>
+                    No encerramento, as partes devem conferir os acessos a
+                    revogar, os materiais a entregar e os dados a devolver ou
+                    excluir. Consulte as
+                    <a href="/exclusao-de-dados"
+                      >instruções de exclusão de dados</a
+                    >.
                   </p>
                 </div>
               </section>
-              <section id="contato">
-                <h2 class="text-h3">12. Contato</h2>
+              <section id="garantias">
+                <h2 class="text-h3">11. Suporte e disponibilidade</h2>
                 <div
                   class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
                 >
                   <p>
-                    Duvidas sobre estes Termos de Servico podem ser enviadas
-                    para<!-- -->
+                    Prazos de resposta, disponibilidade e manutenção seguem o
+                    que for contratado. Podem ocorrer interrupções ou falhas de
+                    terceiros. Informe o problema com uma descrição do ocorrido,
+                    sem enviar dados sensíveis desnecessários.
+                  </p>
+                  <p>
+                    Não garantimos resultados comerciais, posições em
+                    buscadores, recomendações por inteligência artificial ou
+                    aprovação por plataformas externas.
+                  </p>
+                </div>
+              </section>
+              <section id="contato">
+                <h2 class="text-h3">12. Contato e alterações</h2>
+                <div
+                  class="mt-5 space-y-4 text-body-md text-secondary [overflow-wrap:anywhere] [&amp;_a]:font-semibold [&amp;_a]:text-primary [&amp;_a]:underline-offset-4 hover:[&amp;_a]:underline [&amp;_li]:pl-1 [&amp;_ul]:list-disc [&amp;_ul]:space-y-2 [&amp;_ul]:pl-5"
+                >
+                  <p>
+                    Tiago e Daniel acompanham as mensagens enviadas para
                     <a href="mailto:contato@riegosdev.cloud"
                       >contato@riegosdev.cloud</a
-                    >. Estes termos podem ser atualizados para refletir mudancas
-                    nos servicos, exigencias legais, regras de plataformas
-                    integradas ou ajustes operacionais.
+                    >. A data de atualização será indicada no início do
+                    documento. Uma revisão destes termos não altera
+                    automaticamente as condições de um contrato já celebrado.
                   </p>
                 </div>
               </section>
