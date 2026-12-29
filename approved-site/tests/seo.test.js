@@ -159,3 +159,13 @@ test("a galeria mantém os mesmos exemplos no HTML e nas demonstrações", () =>
   }
   expect(documentFor("/solucoes").querySelector('#ferramentas a[href="/calculadora-rampa"]')).toBeTruthy();
 });
+
+test("guias ligam autoria, fonte e serviço a destinos verificáveis", () => {
+  const guides = ["/portfolio-serginho-barbosa", "/cotacao-protecao-veicular-whatsapp", "/reformular-site-google"];
+  for (const guide of guides) {
+    expect(documentFor(guide).querySelector('main a[href="/sobre#metodo"]')?.textContent).toBe("Riegos Dev");
+  }
+  expect(documentFor("/sobre").getElementById("metodo")).toBeTruthy();
+  expect(documentFor("/solucoes").querySelector('main a[href="/portfolio-serginho-barbosa"]')).toBeTruthy();
+  expect(documentFor(guides[1]).querySelector('main a[href="https://www.fipe.org.br/pt-br/indices/veiculos"]')).toBeTruthy();
+});
