@@ -8,6 +8,7 @@ const pages = [
   ["/automacao", "Automação"],
   ["#onde", "Conecta Seguro"],
   ["#projetos", "Projetos"],
+  ["/artigos", "Artigos"],
 ];
 
 function PageLinks() {
