@@ -87,6 +87,7 @@ export function createRiegosClosing(
               }),
               jsx("a", { href: "/solucoes", children: "Soluções" }),
               jsx("a", { href: "/automacao", children: "Automação" }),
+              jsx("a", { href: "/artigos", children: "Artigos" }),
               jsx("a", { href: "/calculadora-rampa", children: "Calculadora de rampas" }),
             ],
           }),

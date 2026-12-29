@@ -53,7 +53,15 @@ if (verification) {
     "Google Search Console verification missing or incorrect in the home page head",
   );
 }
+const articles = [
+  "/cotacao-protecao-veicular-whatsapp",
+  "/reformular-site-google",
+  "/portfolio-serginho-barbosa",
+];
+const sitemap = await (await fetch(new URL("/sitemap.xml", base))).text();
 for (const path of [
+  "/artigos",
+  ...articles,
   "/",
   "/sobre",
   "/solucoes",
@@ -67,7 +75,7 @@ for (const path of [
     path === "/" ? html : await (await fetch(new URL(path, base))).text();
   const canonical = `https://riegosdev.cloud${path}`;
   assert.ok(
-    page.includes(`rel="canonical" href="${canonical}"`),
+    page.replace(/\s+/g, " ").includes(`rel="canonical" href="${canonical}"`),
     `${path}: canonical`,
   );
   assert.ok(meta(page, "description")?.length > 60, `${path}: description`);
@@ -91,6 +99,25 @@ for (const path of [
       /<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/,
     )[1],
   );
+  if (path === "/artigos" || articles.includes(path)) {
+    const kind = path === "/artigos" ? "CollectionPage" : "Article";
+    const item = graph["@graph"].find((node) => node["@type"] === kind);
+    assert.equal(item?.url, canonical, path);
+    assert.equal((page.match(/<h1\b/g) || []).length, 1, path);
+    assert.equal(meta(page, "og:url"), canonical, path);
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), path);
+    if (kind === "Article") {
+      assert.equal(item.author["@id"], "https://riegosdev.cloud/#organization");
+      assert.ok(page.includes(`datetime="${item.datePublished}"`), path);
+      assert.ok(page.includes('href="/artigos"'), path);
+    } else {
+      for (const route of articles) {
+        assert.ok(page.includes(`href="${route}"`), route);
+        assert.ok(item.hasPart.some((a) => a.url === "https://riegosdev.cloud" + route));
+      }
+    }
+    continue;
+  }
   const webpage = graph["@graph"].find(
     (entity) =>
       entity["@type"] === (path === "/sobre" ? "AboutPage" : "WebPage"),
